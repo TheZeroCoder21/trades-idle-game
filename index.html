@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8" />
+  <title>Trades Tycoon Idle – Expanded</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['system-ui','sans-serif'] },
+          colors: {
+            cash: '#22c55e',
+            xp: '#38bdf8',
+            prestige: '#f97316'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html, body { height: 100%; }
+    .no-select { user-select: none; -webkit-user-select: none; }
+    .scroll-y { overflow-y: auto; max-height: 460px; }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-900 text-slate-100 flex flex-col">
+
+  <!-- HEADER -->
+  <header class="border-b border-slate-800 bg-slate-950/90 backdrop-blur sticky top-0 z-10">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-2">
+        <div class="w-9 h-9 rounded-full bg-amber-500/10 flex items-center justify-center text-xl">
+          🛠️
+        </div>
+        <div>
+          <h1 class="text-lg font-semibold tracking-tight">Trades Tycoon Idle</h1>
+          <p class="text-xs text-slate-400">
+            Click jobs, hire trades, run contracts, prestige as a master contractor.
+          </p>
+        </div>
+      </div>
+      <button id="themeToggle"
+        class="inline-flex items-center gap-2 text-xs sm:text-sm px-3 py-1.5 rounded-full border border-slate-700 bg-slate-900 hover:bg-slate-800 transition">
+        <span id="themeIcon">☀️</span>
+        <span class="hidden sm:inline" id="themeLabel">Light</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="flex-1">
+    <div class="max-w-6xl mx-auto px-4 py-4 lg:py-6">
+      <div class="grid lg:grid-cols-[1.1fr_1.3fr_1.1fr] gap-4 lg:gap-6">
+
+        <!-- LEFT: STATS + SAVE -->
+        <section class="bg-slate-950/80 border border-slate-800 rounded-2xl p-3 sm:p-4 flex flex-col gap-3">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <h2 class="text-sm font-semibold flex items-center gap-1.5">
+                <span>📊</span> Contractor Stats
+              </h2>
+              <span id="gameTime" class="text-[10px] text-slate-400">0s</span>
+            </div>
+
+            <!-- Money -->
+            <div class="bg-slate-900 rounded-xl p-3 flex flex-col gap-1">
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-slate-300">Cash on hand</span>
+                <span class="text-slate-400">/ sec: <span id="moneyPerSec">0</span></span>
+              </div>
+              <div class="flex items-baseline gap-2">
+                <div class="text-lg font-semibold text-cash-400" id="money">$0</div>
+                <div class="text-[11px] text-slate-400">Total earned: <span id="totalMoney">$0</span></div>
+              </div>
+            </div>
+
+            <!-- XP / Level -->
+            <div class="bg-slate-900 rounded-xl p-3 flex flex-col gap-1 mt-2">
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-slate-300">Level</span>
+                <span class="text-slate-400">XP: <span id="xpText">0 / 100</span></span>
+              </div>
+              <div class="flex items-center gap-2">
+                <div class="text-lg font-semibold text-xp-400" id="level">1</div>
+                <div class="flex-1 h-2 rounded-full bg-slate-800 overflow-hidden">
+                  <div id="xpBar" class="h-full bg-xp-400 transition-all" style="width: 0%;"></div>
+                </div>
+              </div>
+              <div class="text-[11px] text-slate-400">
+                Level bonus: <span id="levelBonusText">+0%</span> all income
+              </div>
+            </div>
+
+            <!-- Prestige -->
+            <div class="bg-slate-900 rounded-xl p-3 flex flex-col gap-1 mt-2">
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-slate-300 flex items-center gap-1.5">
+                  <span>🏆</span> Prestige Reputation
+                </span>
+                <span class="text-slate-400">Mult: <span id="prestigeMult">x1.00</span></span>
+              </div>
+              <div class="flex items-baseline gap-2">
+                <div class="text-lg font-semibold text-prestige-400" id="prestige">0</div>
+                <div class="text-[11px] text-slate-400">
+                  Next reset: <span id="prestigeGainPreview">0</span> rep
+                </div>
+              </div>
+              <button id="prestigeButton"
+                class="mt-2 text-[11px] px-3 py-1.5 rounded-full border border-prestige-500 text-prestige-400 hover:bg-prestige-500/10 disabled:opacity-40 disabled:cursor-not-allowed">
+                Prestige: Start a New Company (reset, gain reputation)
+              </button>
+              <p class="mt-1 text-[10px] text-slate-500">
+                Resets cash, crews, upgrades & contracts, but reputation boosts all future income.
+              </p>
+            </div>
+          </div>
+
+          <!-- Quick stats -->
+          <div class="mt-3 grid grid-cols-2 gap-2 text-[11px]">
+            <div class="bg-slate-900/80 rounded-xl p-2">
+              <div class="text-slate-400 mb-1">Projects clicked</div>
+              <div class="text-sm font-semibold" id="totalClicks">0</div>
+            </div>
+            <div class="bg-slate-900/80 rounded-xl p-2">
+              <div class="text-slate-400 mb-1">Upgrades bought</div>
+              <div class="text-sm font-semibold" id="totalUpgrades">0</div>
+            </div>
+            <div class="bg-slate-900/80 rounded-xl p-2">
+              <div class="text-slate-400 mb-1">Contracts completed</div>
+              <div class="text-sm font-semibold" id="contractsCompleted">0</div>
+            </div>
+            <div class="bg-slate-900/80 rounded-xl p-2">
+              <div class="text-slate-400 mb-1">Skill points</div>
+              <div class="text-sm font-semibold" id="skillPoints">0</div>
+            </div>
+          </div>
+
+          <!-- Save / Load -->
+          <div class="mt-3 bg-slate-900 rounded-xl p-2.5 text-[10px] space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-slate-300 flex items-center gap-1.5">
+                <span>💾</span> Save / Load
+              </span>
+              <button id="hardReset"
+                class="px-2 py-0.5 rounded-full border border-red-500/70 text-red-400 hover:bg-red-500/10">
+                Hard reset
+              </button>
+            </div>
+            <p class="text-slate-400">
+              Progress saves automatically. You can also export/import using this code:
+            </p>
+            <textarea id="saveText"
+              class="w-full mt-1 rounded-lg bg-slate-950 border border-slate-700 px-2 py-1 text-[10px] h-16"></textarea>
+            <div class="flex gap-2">
+              <button id="exportSave"
+                class="flex-1 px-2 py-1 rounded-full border border-slate-700 bg-slate-950 hover:bg-slate-800">
+                Export
+              </button>
+              <button id="importSave"
+                class="flex-1 px-2 py-1 rounded-full border border-slate-700 bg-slate-950 hover:bg-slate-800">
+                Import
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- CENTER: MAIN CLICKER + CONTRACTS -->
+        <section class="bg-slate-950/80 border border-slate-800 rounded-2xl p-3 sm:p-4 flex flex-col gap-3">
+          <div class="flex items-start justify-between mb-2 gap-2">
+            <div>
+              <h2 class="text-sm font-semibold flex items-center gap-1.5">
+                <span>🧰</span> Job Site
+              </h2>
+              <p class="text-[11px] text-slate-400">
+                Tap the big button to work. Click power benefits from tools, combos, crits & buffs.
+              </p>
+            </div>
+            <div id="eventBanner"
+              class="text-[10px] px-2 py-1 rounded-full border border-slate-700 text-slate-300 hidden">
+            </div>
+          </div>
+
+          <div class="flex flex-col items-center gap-3 no-select">
+            <!-- Main Click Button -->
+            <button id="workButton"
+              class="w-full max-w-xs aspect-square rounded-3xl bg-gradient-to-br from-amber-500 to-orange-500 shadow-lg shadow-amber-500/40 flex flex-col items-center justify-center gap-2 active:scale-95 transition-transform">
+              <div class="text-4xl">🛠️</div>
+              <div class="text-sm font-semibold uppercase tracking-wide text-amber-950 drop-shadow">
+                Do Work
+              </div>
+              <div class="text-xs text-amber-100 mt-1">
+                +<span id="clickGainPreview">1</span> cash • +<span id="clickXpPreview">1</span> XP
+              </div>
+              <div class="text-[10px] text-amber-100 mt-0.5">
+                Combo x<span id="comboMult">1.00</span> • Crit chance <span id="critChance">10%</span>
+              </div>
+            </button>
+
+            <div id="floatingContainer" class="pointer-events-none fixed inset-0 z-20"></div>
+
+            <!-- Special Tool Buff -->
+            <div class="w-full max-w-xs bg-slate-900 rounded-2xl p-2.5 text-[11px]">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-slate-300 flex items-center gap-1.5">
+                  <span>⚙️</span> Special Tool Mode
+                </span>
+                <span id="specialStatus" class="text-slate-400">Ready</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button id="specialButton"
+                  class="flex-1 px-2 py-1 rounded-full border border-amber-500/80 text-amber-200 bg-slate-950 hover:bg-amber-500/10">
+                  Activate: 30s x2 income & clicks
+                </button>
+              </div>
+              <div class="mt-1 h-1.5 rounded-full bg-slate-800 overflow-hidden">
+                <div id="specialBar" class="h-full bg-amber-400 transition-all" style="width:0%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contracts -->
+          <div class="mt-4 w-full">
+            <div class="flex items-center justify-between mb-1">
+              <h3 class="text-xs font-semibold text-slate-300 flex items-center gap-1.5">
+                <span>📁</span> Active Contracts
+              </h3>
+              <span class="text-[10px] text-slate-400">Bigger jobs = bigger payouts & XP.</span>
+            </div>
+            <div id="contractPanel" class="bg-slate-900 rounded-2xl p-2.5 text-[11px] space-y-2"></div>
+          </div>
+
+          <!-- Click Upgrades -->
+          <div class="mt-3 w-full">
+            <h3 class="text-xs font-semibold text-slate-300 mb-1 flex items-center gap-1.5">
+              <span>🔧</span> Personal Tools (Click Power)
+            </h3>
+            <div id="clickUpgradeList" class="grid sm:grid-cols-2 gap-2 text-[11px]"></div>
+          </div>
+        </section>
+
+        <!-- RIGHT: CREWS / UPGRADES / SKILLS -->
+        <section class="bg-slate-950/80 border border-slate-800 rounded-2xl p-3 sm:p-4 flex flex-col gap-3">
+          <div class="flex items-center justify-between mb-2">
+            <h2 class="text-sm font-semibold flex items-center gap-1.5">
+              <span>🏗️</span> Company Growth
+            </h2>
+          </div>
+
+          <!-- Tab buttons -->
+          <div class="inline-flex rounded-full bg-slate-900 p-1 text-[11px] mb-2">
+            <button class="subtab-btn px-3 py-1.5 rounded-full bg-slate-800 text-slate-100 font-medium"
+                    data-panel="buildings">Crews</button>
+            <button class="subtab-btn px-3 py-1.5 rounded-full text-slate-400"
+                    data-panel="upgrades">Upgrades</button>
+            <button class="subtab-btn px-3 py-1.5 rounded-full text-slate-400"
+                    data-panel="skills">Skills & Prestige</button>
+          </div>
+
+          <!-- Panels -->
+          <div id="panel-buildings" class="flex-1 scroll-y space-y-2 text-[11px]"></div>
+          <div id="panel-upgrades" class="flex-1 scroll-y space-y-2 text-[11px] hidden"></div>
+          <div id="panel-skills" class="flex-1 scroll-y space-y-2 text-[11px] hidden">
+            <div class="bg-slate-900 rounded-xl p-3">
+              <div class="flex items-center justify-between mb-1">
+                <span class="font-semibold text-xs flex items-center gap-1.5">
+                  <span>📚</span> Skill Perks
+                </span>
+                <span class="text-slate-400 text-[11px]">
+                  Skill points: <span id="skillPointsHeader">0</span>
+                </span>
+              </div>
+              <p class="text-slate-400 mb-2">
+                Gain 1 skill point every 5 levels. Skills are permanent across prestige.
+              </p>
+              <div id="skillList" class="space-y-2"></div>
+            </div>
+
+            <div class="bg-slate-900 rounded-xl p-3 mt-2">
+              <div class="flex items-center justify-between mb-1">
+                <span class="font-semibold text-xs flex items-center gap-1.5">
+                  <span>🌟</span> Prestige Perks
+                </span>
+                <span class="text-slate-400 text-[11px]">Requires certain prestige levels.</span>
+              </div>
+              <div id="prestigePerkList" class="space-y-2"></div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="border-t border-slate-800 text-[10px] text-slate-500 py-2 text-center">
+    Trades Tycoon Idle – data is stored in your browser. For fun only, not real jobsite math.
+  </footer>
+
+  <!-- GAME SCRIPT -->
+  <script>
+    // ---------- THEME ----------
+    (function initTheme() {
+      const saved = localStorage.getItem('tradesIdleTheme');
+      const root = document.documentElement;
+      if (!saved || saved === 'dark') root.classList.add('dark');
+      else root.classList.remove('dark');
+      updateThemeIndicator();
+    })();
+
+    function updateThemeIndicator() {
+      const isDark = document.documentElement.classList.contains('dark');
+      const icon = document.getElementById('themeIcon');
+      const label = document.getElementById('themeLabel');
+      if (!icon || !label) return;
+      if (isDark) {
+        icon.textContent = '☀️';
+        label.textContent = 'Light';
+      } else {
+        icon.textContent = '🌙';
+        label.textContent = 'Dark';
+      }
+    }
+
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      const root = document.documentElement;
+      const isDark = root.classList.toggle('dark');
+      localStorage.setItem('tradesIdleTheme', isDark ? 'dark' : 'light');
+      updateThemeIndicator();
+    });
+
+    // ---------- DEFINITIONS ----------
+
+    const buildingsDef = [
+      { id:'helper',   name:'Apprentice Helper', emoji:'🧑‍🔧', desc:'Basic extra set of hands on site.', baseCost:15,   costMult:1.15, baseIncome:0.5, unlockLevel:1 },
+      { id:'carp',     name:'Carpentry Crew',    emoji:'🪚',   desc:'Frames walls, decks, and trim.',   baseCost:100,  costMult:1.18, baseIncome:4,   unlockLevel:2 },
+      { id:'elec',     name:'Electrical Crew',   emoji:'🔌',   desc:'Panels, circuits, fixtures.',      baseCost:550,  costMult:1.2,  baseIncome:15,  unlockLevel:3 },
+      { id:'plumb',    name:'Plumbing Crew',     emoji:'🚰',   desc:'Water, drains, vents.',           baseCost:1500, costMult:1.22, baseIncome:45,  unlockLevel:4 },
+      { id:'hvac',     name:'HVAC Crew',         emoji:'🌬️',  desc:'Ducts, furnaces, AC.',            baseCost:6000, costMult:1.25, baseIncome:180, unlockLevel:5 },
+      { id:'concrete', name:'Concrete Crew',     emoji:'🚧',   desc:'Slabs, footings, driveways.',     baseCost:20000,costMult:1.27, baseIncome:550, unlockLevel:6 },
+      { id:'roof',     name:'Roofing Crew',      emoji:'🏠',   desc:'Tear-off & shingles.',           baseCost:60000,costMult:1.3,  baseIncome:1700,unlockLevel:7 },
+      { id:'drywall',  name:'Drywall Crew',      emoji:'🧱',   desc:'Hang & mud drywall.',            baseCost:90000,costMult:1.32, baseIncome:2600,unlockLevel:8 },
+      { id:'paint',    name:'Paint Crew',        emoji:'🎨',   desc:'Prime & paint interiors.',        baseCost:140000,costMult:1.33, baseIncome:3800,unlockLevel:9 },
+      { id:'tile',     name:'Tile Crew',         emoji:'🧱',   desc:'Tile showers & floors.',          baseCost:210000,costMult:1.34, baseIncome:5600,unlockLevel:10 },
+      { id:'floor',    name:'Flooring Crew',     emoji:'🪵',   desc:'Hardwood & LVP installs.',        baseCost:320000,costMult:1.35, baseIncome:8300,unlockLevel:11 },
+      { id:'finish',   name:'Finish Carpentry',  emoji:'🪚',   desc:'Trim, doors, built-ins.',         baseCost:480000,costMult:1.36, baseIncome:12500,unlockLevel:12 },
+      { id:'insul',    name:'Insulation Crew',   emoji:'🧥',   desc:'Bats, spray foam, air sealing.',  baseCost:700000,costMult:1.37, baseIncome:18000,unlockLevel:13 }
+    ];
+
+    const clickUpgradesDef = [
+      { id:'toolbelt',   name:'Upgrade Toolbelt', emoji:'🧰', desc:'Slight boost to click income.', baseCost:50,   perLevelClickMult:0.5 },
+      { id:'powertools', name:'Buy Power Tools',  emoji:'🔧', desc:'Your own work is much faster.', baseCost:300,  perLevelClickMult:1.5 },
+      { id:'truck',      name:'Work Truck',       emoji:'🚚', desc:'Take on larger side jobs.',     baseCost:2000, perLevelClickMult:5 },
+      { id:'trailers',   name:'Tool Trailers',    emoji:'🚛', desc:'More gear, more productivity.', baseCost:10000,perLevelClickMult:10 }
+    ];
+
+    const upgradesDef = [
+      { id:'betterBidding',  name:'Better Bidding',    emoji:'📑', desc:'All crew income +10%.',                   baseCost:500,   type:'globalIncomeMult', value:0.10, maxLevel:10 },
+      { id:'safetyTraining', name:'Safety Training',   emoji:'🦺', desc:'Workers stay efficient: income +5%.',      baseCost:800,   type:'globalIncomeMult', value:0.05, maxLevel:20 },
+      { id:'projectManager', name:'Project Manager',   emoji:'📋', desc:'Reduces chaos: income +25%.',              baseCost:5000,  type:'globalIncomeMult', value:0.25, maxLevel:5 },
+      { id:'marketing',      name:'Yard Signs & Ads',  emoji:'📣', desc:'More leads: click power +20%.',            baseCost:1200,  type:'clickMult',        value:0.20, maxLevel:10 },
+      { id:'bulkDiscounts',  name:'Bulk Discounts',    emoji:'📦', desc:'Material costs down: crew cost -5%.',      baseCost:8000,  type:'costReduction',    value:0.05, maxLevel:5 },
+      { id:'insurance',      name:'Insurance Agent',   emoji:'📄', desc:'Cushions bad events: less negative impact.',baseCost:20000, type:'eventMitigation',  value:0.3,  maxLevel:5 }
+    ];
+
+    const skillsDef = [
+      { id:'skill_click',  name:'Hands-On Expert',  emoji:'✋', desc:'Click income +15% permanently.', type:'clickMult', value:0.15 },
+      { id:'skill_income', name:'Jobsite Foreman',  emoji:'🧱', desc:'Passive income +10% permanently.', type:'incomeMult', value:0.10 },
+      { id:'skill_xp',     name:'Fast Learner',     emoji:'📘', desc:'XP gains +20% permanently.',     type:'xpMult',    value:0.20 }
+    ];
+
+    const prestigePerksDef = [
+      { id:'pp_contractor', name:'Trusted Contractor',   emoji:'⭐', desc:'+5% global income. Requires prestige 5.',   type:'incomeMult', value:0.05, requiredPrestige:5 },
+      { id:'pp_management', name:'Lean Management',      emoji:'📊', desc:'+10% crew income. Requires prestige 10.',  type:'crewMult',   value:0.10, requiredPrestige:10 },
+      { id:'pp_brand',      name:'Known Brand',          emoji:'🏙️', desc:'+10% click income. Requires prestige 15.', type:'clickMult',  value:0.10, requiredPrestige:15 }
+    ];
+
+    const contractsDef = [
+      { id:'smallRepair',  name:'Small Repair',          emoji:'🔧', desc:'Fix a door, patch some drywall.', duration:45,   rewardMoney:300,    rewardXp:30,   unlockLevel:1 },
+      { id:'bathRefresh',  name:'Bathroom Refresh',      emoji:'🚿', desc:'New vanity, light, paint.',       duration:120,  rewardMoney:1500,   rewardXp:120,  unlockLevel:3 },
+      { id:'kitchen',      name:'Kitchen Remodel',       emoji:'🍽️', desc:'Cabinets, counters, tile.',      duration:300,  rewardMoney:8500,   rewardXp:550,  unlockLevel:5 },
+      { id:'deck',         name:'New Deck Build',        emoji:'🪵', desc:'Frame & build multi-level deck.', duration:420,  rewardMoney:18000,  rewardXp:1200, unlockLevel:7 },
+      { id:'fullHouse',    name:'Full House Build',      emoji:'🏡', desc:'From dirt to keys.',              duration:900,  rewardMoney:90000,  rewardXp:3500, unlockLevel:10 },
+      { id:'commercial',   name:'Commercial Build-Out',  emoji:'🏢', desc:'Restaurant or shop interior.',    duration:1500, rewardMoney:250000, rewardXp:8000, unlockLevel:13 }
+    ];
+
+    // ---------- STATE ----------
+    const defaultState = {
+      money: 0,
+      totalMoney: 0,
+      xp: 0,
+      level: 1,
+      xpToNext: 100,
+      prestige: 0,
+      prestigeMult: 1,
+      clickBase: 1,
+      clickMult: 1,
+      xpBasePerClick: 1,
+      xpMult: 1,
+      totalClicks: 0,
+      totalUpgrades: 0,
+      gameTimeSeconds: 0,
+      buildings: {},
+      upgrades: {},
+      clickUpgrades: {},
+      skills: {},
+      prestigePerks: {},
+      skillPoints: 0,
+      lastUpdate: Date.now(),
+
+      // contracts
+      currentContractId: null,
+      currentContractTimeLeft: 0,
+      currentContractDuration: 0,
+      contractsCompleted: 0,
+
+      // events
+      eventActive: false,
+      eventName: '',
+      eventMultiplier: 1,
+      eventTimer: 0,
+      eventType: null,
+
+      // combo
+      comboCount: 0,
+      comboTimer: 0,
+
+      // special tool buff
+      specialActive: false,
+      specialTimer: 0,
+      specialCooldown: 0
+    };
+
+    let state = structuredClone(defaultState);
+    buildingsDef.forEach(b => state.buildings[b.id] = {count:0,bought:0});
+    upgradesDef.forEach(u => state.upgrades[u.id] = 0);
+    clickUpgradesDef.forEach(cu => state.clickUpgrades[cu.id] = 0);
+    skillsDef.forEach(s => state.skills[s.id] = false);
+    prestigePerksDef.forEach(p => state.prestigePerks[p.id] = false);
+
+    // ---------- SAVE / LOAD ----------
+    const SAVE_KEY = 'TradesTycoonIdle_v1';
+
+    function loadGame() {
+      try {
+        const raw = localStorage.getItem(SAVE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        state = structuredClone(defaultState);
+        Object.assign(state, parsed);
+
+        if (!state.buildings) state.buildings = {};
+        buildingsDef.forEach(b => {
+          if (!state.buildings[b.id]) state.buildings[b.id] = {count:0,bought:0};
+        });
+
+        if (!state.upgrades) state.upgrades = {};
+        upgradesDef.forEach(u => { if (typeof state.upgrades[u.id] !== 'number') state.upgrades[u.id] = 0; });
+
+        if (!state.clickUpgrades) state.clickUpgrades = {};
+        clickUpgradesDef.forEach(cu => { if (typeof state.clickUpgrades[cu.id] !== 'number') state.clickUpgrades[cu.id] = 0; });
+
+        if (!state.skills) state.skills = {};
+        skillsDef.forEach(s => { if (typeof state.skills[s.id] !== 'boolean') state.skills[s.id] = false; });
+
+        if (!state.prestigePerks) state.prestigePerks = {};
+        prestigePerksDef.forEach(p => { if (typeof state.prestigePerks[p.id] !== 'boolean') state.prestigePerks[p.id] = false; });
+
+        if (!state.lastUpdate) state.lastUpdate = Date.now();
+      } catch(e){ console.error(e); }
+    }
+
+    function saveGame() {
+      try {
+        localStorage.setItem(SAVE_KEY, JSON.stringify(state));
+      } catch(e){ console.error(e); }
+    }
+
+    // ---------- FORMAT HELPERS ----------
+    function fmt(num, decimals=2) {
+      if (!isFinite(num)) return '0';
+      if (num >= 1e12) return (num/1e12).toFixed(decimals)+'T';
+      if (num >= 1e9)  return (num/1e9).toFixed(decimals)+'B';
+      if (num >= 1e6)  return (num/1e6).toFixed(decimals)+'M';
+      if (num >= 1e3)  return (num/1e3).toFixed(decimals)+'k';
+      return num.toFixed(decimals);
+    }
+    function fmtMoney(num){ return '$'+fmt(num,2); }
+    function formatTime(sec){
+      sec = Math.floor(sec);
+      const h=Math.floor(sec/3600);
+      const m=Math.floor((sec%3600)/60);
+      const s=sec%60;
+      if (h>0) return `${h}h ${m}m`;
+      if (m>0) return `${m}m ${s}s`;
+      return `${s}s`;
+    }
+
+    // ---------- MULTIPLIERS ----------
+    function getGlobalIncomeMult() {
+      let mult = 1;
+      // upgrades
+      upgradesDef.forEach(u => {
+        const lvl = state.upgrades[u.id] || 0;
+        if (!lvl) return;
+        if (u.type === 'globalIncomeMult') mult *= (1 + u.value * lvl);
+      });
+      // skills
+      skillsDef.forEach(s => {
+        if (state.skills[s.id] && s.type === 'incomeMult') mult *= (1 + s.value);
+      });
+      // prestige perks
+      prestigePerksDef.forEach(p => {
+        if (state.prestigePerks[p.id] && p.type === 'incomeMult') mult *= (1 + p.value);
+        if (state.prestigePerks[p.id] && p.type === 'crewMult') mult *= (1 + p.value);
+      });
+      // level bonus
+      const lvlBonus = Math.max(0, state.level-1)*0.01;
+      mult *= (1 + lvlBonus);
+      // prestige multiplier
+      mult *= state.prestigeMult;
+      // special event buff
+      mult *= state.eventMultiplier || 1;
+      // special tool buff
+      if (state.specialActive) mult *= 2;
+      return mult;
+    }
+
+    function getClickMult() {
+      let mult = state.clickMult;
+      // click upgrades
+      clickUpgradesDef.forEach(cu => {
+        const lvl = state.clickUpgrades[cu.id] || 0;
+        if (!lvl) return;
+        mult *= (1 + cu.perLevelClickMult * lvl);
+      });
+      // upgrades type clickMult
+      upgradesDef.forEach(u => {
+        const lvl = state.upgrades[u.id] || 0;
+        if (!lvl) return;
+        if (u.type === 'clickMult') mult *= (1 + u.value * lvl);
+      });
+      // skills
+      skillsDef.forEach(s => {
+        if (state.skills[s.id] && s.type === 'clickMult') mult *= (1 + s.value);
+      });
+      // prestige perks
+      prestigePerksDef.forEach(p => {
+        if (state.prestigePerks[p.id] && p.type === 'clickMult') mult *= (1 + p.value);
+      });
+      // prestige global
+      mult *= state.prestigeMult;
+      // level small bonus
+      mult *= (1 + Math.max(0, state.level-1)*0.005);
+      // combo
+      const comboMult = 1 + Math.min(state.comboCount,50)*0.02;
+      mult *= comboMult;
+      // event & special
+      mult *= state.eventMultiplier || 1;
+      if (state.specialActive) mult *= 2;
+      return mult;
+    }
+
+    function getXpMult() {
+      let mult = state.xpMult;
+      skillsDef.forEach(s => {
+        if (state.skills[s.id] && s.type === 'xpMult') mult *= (1 + s.value);
+      });
+      return mult;
+    }
+
+    function buildingIncomePerSecond() {
+      let income = 0;
+      buildingsDef.forEach(b => {
+        const data = state.buildings[b.id];
+        if (!data || !data.count) return;
+        let per = b.baseIncome;
+        // prestige perk crewMult already applied in global multiplier
+        income += data.count * per;
+      });
+      return income * getGlobalIncomeMult();
+    }
+
+    function buildingNextCost(b) {
+      const data = state.buildings[b.id];
+      const bought = data ? data.bought || 0 : 0;
+      return b.baseCost * Math.pow(b.costMult, bought);
+    }
+
+    function xpGainPerClick(){ return state.xpBasePerClick * getXpMult(); }
+    function clickGain(){ return state.clickBase * getClickMult(); }
+
+    function getCostReductionMult() {
+      let mult = 1;
+      upgradesDef.forEach(u => {
+        const lvl = state.upgrades[u.id] || 0;
+        if (!lvl) return;
+        if (u.type === 'costReduction') mult *= (1 - u.value * lvl);
+      });
+      // keep reasonable
+      return Math.max(0.1, mult);
+    }
+
+    // ---------- MONEY / XP ----------
+    function addMoney(amount){
+      state.money += amount;
+      state.totalMoney += amount;
+    }
+
+    function addXp(amount){
+      state.xp += amount;
+      while (state.xp >= state.xpToNext) {
+        state.xp -= state.xpToNext;
+        state.level++;
+        state.xpToNext = Math.floor(state.xpToNext * 1.25 + 25);
+        if (state.level % 5 === 0) state.skillPoints++;
+      }
+    }
+
+    // ---------- PRESTIGE ----------
+    function prestigeGainForReset(){
+      return Math.floor(Math.pow(state.totalMoney / 100000, 0.6));
+    }
+
+    function doPrestige(){
+      const gain = prestigeGainForReset();
+      if (gain <= 0) return;
+      state.prestige += gain;
+      state.prestigeMult = 1 + state.prestige * 0.1;
+
+      const preserved = {
+        prestige: state.prestige,
+        prestigeMult: state.prestigeMult,
+        skills: state.skills,
+        prestigePerks: state.prestigePerks,
+        skillPoints: state.skillPoints
+      };
+      state = structuredClone(defaultState);
+      buildingsDef.forEach(b => state.buildings[b.id] = {count:0,bought:0});
+      upgradesDef.forEach(u => state.upgrades[u.id] = 0);
+      clickUpgradesDef.forEach(cu => state.clickUpgrades[cu.id] = 0);
+      skillsDef.forEach(s => { if (typeof preserved.skills[s.id]!=='boolean') preserved.skills[s.id] = false; });
+      prestigePerksDef.forEach(p => { if (typeof preserved.prestigePerks[p.id]!=='boolean') preserved.prestigePerks[p.id] = false; });
+
+      Object.assign(state, preserved);
+      state.lastUpdate = Date.now();
+    }
+
+    // ---------- DOM ----------
+    const elMoney = document.getElementById('money');
+    const elTotalMoney = document.getElementById('totalMoney');
+    const elMoneyPerSec = document.getElementById('moneyPerSec');
+    const elLevel = document.getElementById('level');
+    const elXpText = document.getElementById('xpText');
+    const elXpBar = document.getElementById('xpBar');
+    const elLevelBonusText = document.getElementById('levelBonusText');
+    const elPrestige = document.getElementById('prestige');
+    const elPrestigeMult = document.getElementById('prestigeMult');
+    const elPrestigeGainPreview = document.getElementById('prestigeGainPreview');
+    const elTotalClicks = document.getElementById('totalClicks');
+    const elTotalUpgrades = document.getElementById('totalUpgrades');
+    const elGameTime = document.getElementById('gameTime');
+    const elClickGainPreview = document.getElementById('clickGainPreview');
+    const elClickXpPreview = document.getElementById('clickXpPreview');
+    const elSkillPoints = document.getElementById('skillPoints');
+    const elSkillPointsHeader = document.getElementById('skillPointsHeader');
+    const elContractsCompleted = document.getElementById('contractsCompleted');
+    const elComboMult = document.getElementById('comboMult');
+    const elCritChance = document.getElementById('critChance');
+    const elEventBanner = document.getElementById('eventBanner');
+    const elSpecialStatus = document.getElementById('specialStatus');
+    const elSpecialBar = document.getElementById('specialBar');
+
+    const panelBuildings = document.getElementById('panel-buildings');
+    const panelUpgrades = document.getElementById('panel-upgrades');
+    const panelSkills = document.getElementById('panel-skills');
+    const subtabButtons = document.querySelectorAll('.subtab-btn');
+
+    const workButton = document.getElementById('workButton');
+    const prestigeButton = document.getElementById('prestigeButton');
+    const hardResetButton = document.getElementById('hardReset');
+    const exportBtn = document.getElementById('exportSave');
+    const importBtn = document.getElementById('importSave');
+    const saveText = document.getElementById('saveText');
+
+    const panelClickUpgrades = document.getElementById('clickUpgradeList');
+    const panelSkillsList = document.getElementById('skillList');
+    const panelPrestigePerks = document.getElementById('prestigePerkList');
+    const contractPanel = document.getElementById('contractPanel');
+
+    const specialButton = document.getElementById('specialButton');
+    const floatingContainer = document.getElementById('floatingContainer');
+
+    // ---------- PANELS ----------
+    function switchPanel(panel) {
+      panelBuildings.classList.add('hidden');
+      panelUpgrades.classList.add('hidden');
+      panelSkills.classList.add('hidden');
+      if (panel==='buildings') panelBuildings.classList.remove('hidden');
+      else if (panel==='upgrades') panelUpgrades.classList.remove('hidden');
+      else panelSkills.classList.remove('hidden');
+    }
+
+    subtabButtons.forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        subtabButtons.forEach(b=>{
+          b.classList.remove('bg-slate-800','text-slate-100','font-medium');
+          b.classList.add('text-slate-400');
+        });
+        btn.classList.add('bg-slate-800','text-slate-100','font-medium');
+        btn.classList.remove('text-slate-400');
+        switchPanel(btn.dataset.panel);
+      });
+    });
+
+    // Buildings panel
+    function renderBuildingsPanel(){
+      panelBuildings.innerHTML = '';
+      buildingsDef.forEach(b=>{
+        const data = state.buildings[b.id];
+        const card = document.createElement('div');
+        card.className='bg-slate-900 rounded-xl p-3 flex gap-2 items-center';
+        card.innerHTML = `
+          <div class="w-9 h-9 rounded-lg bg-slate-800 flex items-center justify-center text-lg">${b.emoji}</div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <div class="font-semibold text-xs">${b.name}</div>
+              <div class="text-[10px] text-slate-400">Owned: <span data-owned="${b.id}">${data.count}</span></div>
+            </div>
+            <div class="text-[10px] text-slate-400 mb-1 line-clamp-2">${b.desc}</div>
+            <div class="flex items-center justify-between gap-2 mt-1">
+              <div class="text-[10px] text-slate-300">Income: <span data-inc="${b.id}">0</span>/s</div>
+              <button data-buy="${b.id}"
+                class="px-2.5 py-1 rounded-full text-[10px] border border-slate-700 bg-slate-950 hover:bg-slate-800">
+                Buy for <span data-cost="${b.id}">0</span>
+              </button>
+            </div>
+          </div>
+        `;
+        panelBuildings.appendChild(card);
+      });
+    }
+
+    panelBuildings.addEventListener('click', e=>{
+      const btn=e.target.closest('button[data-buy]');
+      if (!btn) return;
+      buyBuilding(btn.dataset.buy);
+    });
+
+    // Click upgrades panel
+    function renderClickUpgrades(){
+      panelClickUpgrades.innerHTML='';
+      clickUpgradesDef.forEach(cu=>{
+        const lvl = state.clickUpgrades[cu.id] || 0;
+        const cost = cu.baseCost * Math.pow(2,lvl);
+        const div=document.createElement('div');
+        div.className='bg-slate-900 rounded-xl p-2 flex items-start gap-2';
+        div.innerHTML=`
+          <div class="w-7 h-7 rounded-lg bg-slate-800 flex items-center justify-center text-base">${cu.emoji}</div>
+          <div class="flex-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-[11px]">${cu.name}</span>
+              <span class="text-[10px] text-slate-400">Lv. <span data-culevel="${cu.id}">${lvl}</span></span>
+            </div>
+            <div class="text-[10px] text-slate-400">${cu.desc}</div>
+            <button data-cubuy="${cu.id}"
+              class="mt-1 px-2 py-0.5 rounded-full border border-slate-700 text-[10px] bg-slate-950 hover:bg-slate-800">
+              Upgrade for <span data-cucost="${cu.id}">${fmtMoney(cost)}</span>
+            </button>
+          </div>
+        `;
+        panelClickUpgrades.appendChild(div);
+      });
+    }
+
+    panelClickUpgrades.addEventListener('click', e=>{
+      const btn=e.target.closest('button[data-cubuy]');
+      if (!btn) return;
+      buyClickUpgrade(btn.dataset.cubuy);
+    });
+
+    // Upgrades panel
+    function renderUpgradesPanel(){
+      panelUpgrades.innerHTML='';
+      upgradesDef.forEach(u=>{
+        const lvl = state.upgrades[u.id] || 0;
+        const cost = u.baseCost * Math.pow(1.8,lvl);
+        const div=document.createElement('div');
+        div.className='bg-slate-900 rounded-xl p-3 flex gap-2 items-start';
+        const lvlText = u.maxLevel ? `Lv. ${lvl} / ${u.maxLevel}` : `Lv. ${lvl}`;
+        div.innerHTML=`
+          <div class="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center text-lg">${u.emoji}</div>
+          <div class="flex-1">
+            <div class="flex items-center justify-between gap-2">
+              <div class="font-semibold text-xs">${u.name}</div>
+              <div class="text-[10px] text-slate-400">${lvlText}</div>
+            </div>
+            <div class="text-[10px] text-slate-400 mb-1">${u.desc}</div>
+            <button data-upbuy="${u.id}"
+              class="px-2.5 py-1 rounded-full text-[10px] border border-slate-700 bg-slate-950 hover:bg-slate-800">
+              Buy for <span data-upcost="${u.id}">${fmtMoney(cost)}</span>
+            </button>
+          </div>
+        `;
+        panelUpgrades.appendChild(div);
+      });
+    }
+
+    panelUpgrades.addEventListener('click', e=>{
+      const btn=e.target.closest('button[data-upbuy]');
+      if (!btn) return;
+      buyUpgrade(btn.dataset.upbuy);
+    });
+
+    // Skills panel
+    function renderSkillsPanel(){
+      panelSkillsList.innerHTML='';
+      skillsDef.forEach(s=>{
+        const taken = state.skills[s.id];
+        const div=document.createElement('div');
+        div.className='bg-slate-900 rounded-xl p-2.5 flex items-start gap-2';
+        div.innerHTML=`
+          <div class="w-7 h-7 rounded-lg bg-slate-800 flex items-center justify-center text-base">${s.emoji}</div>
+          <div class="flex-1">
+            <div class="flex items-center justify-between gap-2">
+              <div class="font-semibold text-[11px]">${s.name}</div>
+              <div class="text-[10px] text-slate-400">${taken?'Taken':'Available'}</div>
+            </div>
+            <div class="text-[10px] text-slate-400 mb-1">${s.desc}</div>
+            <button data-skill="${s.id}"
+              class="px-2 py-0.5 rounded-full text-[10px] border border-slate-700 ${taken?'opacity-40 cursor-not-allowed':'bg-slate-950 hover:bg-slate-800'}">
+              ${taken?'Purchased':'Spend 1 skill point'}
+            </button>
+          </div>
+        `;
+        panelSkillsList.appendChild(div);
+      });
+    }
+
+    panelSkillsList.addEventListener('click', e=>{
+      const btn=e.target.closest('button[data-skill]');
+      if (!btn) return;
+      buySkill(btn.dataset.skill);
+    });
+
+    // Prestige perks
+    function renderPrestigePerks(){
+      panelPrestigePerks.innerHTML='';
+      prestigePerksDef.forEach(p=>{
+        const taken = state.prestigePerks[p.id];
+        const canTake = state.prestige >= p.requiredPrestige && !taken;
+        const div=document.createElement('div');
+        div.className='bg-slate-900 rounded-xl p-2.5 flex items-start gap-2';
+        div.innerHTML=`
+          <div class="w-7 h-7 rounded-lg bg-slate-800 flex items-center justify-center text-base">${p.emoji}</div>
+          <div class="flex-1">
+            <div class="flex items-center justify-between gap-2">
+              <div class="font-semibold text-[11px]">${p.name}</div>
+              <div class="text-[10px] text-slate-400">
+                ${taken?'Active':'Req. prestige '+p.requiredPrestige}
+              </div>
+            </div>
+            <div class="text-[10px] text-slate-400 mb-1">${p.desc}</div>
+            <button data-pp="${p.id}"
+              class="px-2 py-0.5 rounded-full text-[10px] border border-slate-700 ${!canTake?'opacity-40 cursor-not-allowed':'bg-slate-950 hover:bg-slate-800'}">
+              ${taken?'Unlocked':'Unlock (free)'}
+            </button>
+          </div>
+        `;
+        panelPrestigePerks.appendChild(div);
+      });
+    }
+
+    panelPrestigePerks.addEventListener('click', e=>{
+      const btn=e.target.closest('button[data-pp]');
+      if (!btn) return;
+      const id=btn.dataset.pp;
+      const perk=prestigePerksDef.find(p=>p.id===id);
+      if (!perk) return;
+      if (state.prestige < perk.requiredPrestige) return;
+      if (state.prestigePerks[id]) return;
+      state.prestigePerks[id]=true;
+    });
+
+    // Contracts
+    function renderContractPanel(){
+      contractPanel.innerHTML='';
+      // active contract card
+      const activeId = state.currentContractId;
+      if (activeId) {
+        const c = contractsDef.find(x=>x.id===activeId);
+        if (c) {
+          const progress = 1 - (state.currentContractTimeLeft / state.currentContractDuration);
+          const pct = Math.max(0,Math.min(1,progress))*100;
+          const card=document.createElement('div');
+          card.className='bg-slate-950 rounded-xl p-2.5 mb-2';
+          card.innerHTML=`
+            <div class="flex items-center justify-between mb-1">
+              <div class="flex items-center gap-2">
+                <span class="text-lg">${c.emoji}</span>
+                <div>
+                  <div class="text-xs font-semibold">${c.name}</div>
+                  <div class="text-[10px] text-slate-400">${c.desc}</div>
+                </div>
+              </div>
+              <div class="text-[10px] text-slate-400">
+                Time left: <span>${formatTime(state.currentContractTimeLeft)}</span>
+              </div>
+            </div>
+            <div class="h-1.5 rounded-full bg-slate-800 overflow-hidden mb-1">
+              <div class="h-full bg-cash-400 transition-all" style="width:${pct}%;"></div>
+            </div>
+            <div class="flex items-center justify-between text-[10px] text-slate-400">
+              <span>Reward: ${fmtMoney(c.rewardMoney)} • +${fmt(c.rewardXp,0)} XP</span>
+              <span>Progress: ${pct.toFixed(1)}%</span>
+            </div>
+          `;
+          contractPanel.appendChild(card);
+        }
+      } else {
+        const p=document.createElement('p');
+        p.className='text-[10px] text-slate-400';
+        p.textContent='No active contract. Choose one below.';
+        contractPanel.appendChild(p);
+      }
+
+      // list of available contracts
+      const list=document.createElement('div');
+      list.className='grid sm:grid-cols-2 gap-2';
+      contractsDef.forEach(c=>{
+        if (state.level < c.unlockLevel) return;
+        const div=document.createElement('div');
+        const canStart = !state.currentContractId;
+        div.className='bg-slate-950 rounded-xl p-2 flex flex-col gap-1';
+        div.innerHTML=`
+          <div class="flex items-center gap-2">
+            <div class="w-7 h-7 rounded-lg bg-slate-800 flex items-center justify-center text-base">${c.emoji}</div>
+            <div class="flex-1">
+              <div class="text-[11px] font-semibold">${c.name}</div>
+              <div class="text-[10px] text-slate-400">${c.desc}</div>
+            </div>
+          </div>
+          <div class="flex items-center justify-between text-[10px] text-slate-400 mt-1">
+            <span>Time: ${formatTime(c.duration)}</span>
+            <span>Pay: ${fmtMoney(c.rewardMoney)}</span>
+          </div>
+          <button data-contract="${c.id}"
+            class="mt-1 px-2 py-0.5 rounded-full border border-slate-700 text-[10px] ${canStart?'bg-slate-950 hover:bg-slate-800':'opacity-40 cursor-not-allowed'}">
+            ${canStart?'Start contract':'Busy'}
+          </button>
+        `;
+        list.appendChild(div);
+      });
+      contractPanel.appendChild(list);
+    }
+
+    contractPanel.addEventListener('click', e=>{
+      const btn=e.target.closest('button[data-contract]');
+      if (!btn) return;
+      if (state.currentContractId) return;
+      const id=btn.dataset.contract;
+      const c=contractsDef.find(x=>x.id===id);
+      if (!c) return;
+      state.currentContractId = id;
+      state.currentContractDuration = c.duration;
+      state.currentContractTimeLeft = c.duration;
+    });
+
+    // ---------- PURCHASES ----------
+    function buyBuilding(id){
+      const b=buildingsDef.find(x=>x.id===id);
+      if (!b) return;
+      if (state.level < b.unlockLevel) return;
+      const baseCost = buildingNextCost(b);
+      const cost = baseCost * getCostReductionMult();
+      if (state.money < cost) return;
+      state.money -= cost;
+      const data = state.buildings[id];
+      data.count++;
+      data.bought++;
+    }
+
+    function buyUpgrade(id){
+      const u=upgradesDef.find(x=>x.id===id);
+      if (!u) return;
+      const lvl = state.upgrades[id] || 0;
+      if (u.maxLevel && lvl>=u.maxLevel) return;
+      const cost = u.baseCost * Math.pow(1.8,lvl);
+      if (state.money < cost) return;
+      state.money -= cost;
+      state.upgrades[id] = lvl+1;
+      state.totalUpgrades++;
+    }
+
+    function buyClickUpgrade(id){
+      const cu=clickUpgradesDef.find(x=>x.id===id);
+      if (!cu) return;
+      const lvl = state.clickUpgrades[id] || 0;
+      const cost = cu.baseCost * Math.pow(2,lvl);
+      if (state.money < cost) return;
+      state.money -= cost;
+      state.clickUpgrades[id] = lvl+1;
+      state.totalUpgrades++;
+    }
+
+    function buySkill(id){
+      const s=skillsDef.find(x=>x.id===id);
+      if (!s) return;
+      if (state.skills[id]) return;
+      if (state.skillPoints<=0) return;
+      state.skillPoints--;
+      state.skills[id]=true;
+    }
+
+    // ---------- WORK CLICK ----------
+    function spawnFloating(text,colorClass,x,y){
+      const el=document.createElement('div');
+      el.textContent=text;
+      el.className=`absolute text-xs font-semibold ${colorClass}`;
+      el.style.left=x+'px';
+      el.style.top=y+'px';
+      el.style.opacity='1';
+      el.style.transform='translate(-50%,0)';
+      floatingContainer.appendChild(el);
+      const start=performance.now();
+      function anim(ts){
+        const t=(ts-start)/700;
+        if (t>=1){
+          floatingContainer.removeChild(el);
+          return;
+        }
+        el.style.transform=`translate(-50%,${-30*t}px)`;
+        el.style.opacity=String(1-t);
+        requestAnimationFrame(anim);
+      }
+      requestAnimationFrame(anim);
+    }
+
+    function handleWorkClick(ev){
+      const rect = workButton.getBoundingClientRect();
+      const cx = rect.left + rect.width/2;
+      const cy = rect.top + rect.height/2;
+
+      // combo
+      state.comboCount++;
+      state.comboTimer = 2;
+
+      const baseGain = clickGain();
+      const baseXp = xpGainPerClick();
+
+      // crit chance base 10%, +1% per level over 1
+      const critChance = Math.min(0.4,0.1 + (state.level-1)*0.01);
+      let gain=baseGain, xp=baseXp;
+      let isCrit=false;
+      if (Math.random()<critChance){
+        isCrit=true;
+        gain*=3;
+        xp*=2;
+      }
+
+      addMoney(gain);
+      addXp(xp);
+      state.totalClicks++;
+
+      spawnFloating('+'+fmt(gain,2), isCrit?'text-prestige-400':'text-cash-400', cx+ (Math.random()*40-20), cy);
+      spawnFloating('+'+fmt(xp,1)+' XP', 'text-xp-400', cx+ (Math.random()*40-20), cy-10);
+      if (isCrit) spawnFloating('CRIT!', 'text-prestige-400', cx, cy-20);
+    }
+
+    workButton.addEventListener('click', handleWorkClick);
+    workButton.addEventListener('touchstart', e=>{
+      e.preventDefault();
+      handleWorkClick(e);
+    }, {passive:false});
+
+    // Special tool buff
+    specialButton.addEventListener('click',()=>{
+      if (state.specialActive) return;
+      if (state.specialCooldown>0) return;
+      state.specialActive=true;
+      state.specialTimer=30;
+      state.specialCooldown=60;
+    });
+
+    // Prestige & reset
+    prestigeButton.addEventListener('click',()=>{
+      const gain=prestigeGainForReset();
+      if (gain<=0) return;
+      if (!confirm(`Prestige and start a new company?\n\nYou will gain ${gain} reputation.\nAll cash, crews, upgrades & contracts reset.\nSkills and prestige perks remain.`)) return;
+      doPrestige();
+      renderAllStatic();
+      updateUI();
+      saveGame();
+    });
+
+    hardResetButton.addEventListener('click',()=>{
+      if (!confirm('Wipe ALL save data and start completely over?')) return;
+      localStorage.removeItem(SAVE_KEY);
+      state = structuredClone(defaultState);
+      buildingsDef.forEach(b=>state.buildings[b.id]={count:0,bought:0});
+      upgradesDef.forEach(u=>state.upgrades[u.id]=0);
+      clickUpgradesDef.forEach(cu=>state.clickUpgrades[cu.id]=0);
+      skillsDef.forEach(s=>state.skills[s.id]=false);
+      prestigePerksDef.forEach(p=>state.prestigePerks[p.id]=false);
+      state.lastUpdate=Date.now();
+      renderAllStatic();
+      updateUI();
+      saveGame();
+    });
+
+    // Export / Import
+    exportBtn.addEventListener('click',()=>{
+      try {
+        const str = JSON.stringify(state);
+        saveText.value = btoa(unescape(encodeURIComponent(str)));
+      } catch(e){
+        alert('Export failed.');
+      }
+    });
+
+    importBtn.addEventListener('click',()=>{
+      try {
+        const raw = saveText.value.trim();
+        if (!raw) return;
+        const str = decodeURIComponent(escape(atob(raw)));
+        const obj = JSON.parse(str);
+        localStorage.setItem(SAVE_KEY, JSON.stringify(obj));
+        loadGame();
+        renderAllStatic();
+        updateUI();
+        alert('Save loaded.');
+      } catch(e){
+        console.error(e);
+        alert('Import failed. Make sure the code is correct.');
+      }
+    });
+
+    // ---------- EVENTS ----------
+    function triggerRandomEvent(){
+      const roll = Math.random();
+      let name='', mult=1, type='';
+      if (roll < 0.4) {
+        name='Overtime Weekend (+50% income)';
+        mult=1.5; type='positive';
+      } else if (roll < 0.7) {
+        name='Rain Delay (-30% income)';
+        mult=0.7; type='negative';
+      } else {
+        name='Inspector Visit (-15% income, small XP boost)';
+        mult=0.85; type='mixed';
+      }
+
+      // mitigation
+      const mitigationLvl = state.upgrades['insurance'] || 0;
+      if (mitigationLvl>0 && mult<1) {
+        const factor = 1 - (upgradesDef.find(u=>u.id==='insurance').value * mitigationLvl);
+        mult = 1 - (1-mult)*factor;
+      }
+
+      state.eventActive=true;
+      state.eventName=name;
+      state.eventMultiplier=mult;
+      state.eventTimer=40;
+      state.eventType=type;
+    }
+
+    // ---------- TICK ----------
+    function tick(){
+      const now=Date.now();
+      const dt=(now - state.lastUpdate)/1000;
+      state.lastUpdate=now;
+      if (dt<=0 || dt>3600) return;
+
+      const income = buildingIncomePerSecond();
+      addMoney(income*dt);
+      state.gameTimeSeconds += dt;
+
+      // contracts
+      if (state.currentContractId){
+        state.currentContractTimeLeft -= dt;
+        if (state.currentContractTimeLeft<=0){
+          const c=contractsDef.find(x=>x.id===state.currentContractId);
+          if (c){
+            addMoney(c.rewardMoney);
+            addXp(c.rewardXp);
+            state.contractsCompleted++;
+          }
+          state.currentContractId=null;
+          state.currentContractDuration=0;
+          state.currentContractTimeLeft=0;
+        }
+      }
+
+      // combo
+      if (state.comboTimer>0){
+        state.comboTimer -= dt;
+        if (state.comboTimer<=0){
+          state.comboTimer=0;
+          state.comboCount=0;
+        }
+      }
+
+      // special buff
+      if (state.specialCooldown>0){
+        state.specialCooldown = Math.max(0, state.specialCooldown - dt);
+      }
+      if (state.specialActive){
+        state.specialTimer -= dt;
+        if (state.specialTimer<=0){
+          state.specialTimer=0;
+          state.specialActive=false;
+        }
+      }
+
+      // random events
+      if (state.eventActive){
+        state.eventTimer -= dt;
+        if (state.eventTimer<=0){
+          state.eventActive=false;
+          state.eventName='';
+          state.eventMultiplier=1;
+          state.eventType=null;
+        }
+      } else {
+        // small chance every second
+        if (Math.random() < dt*0.01) {
+          triggerRandomEvent();
+        }
+      }
+    }
+
+    // ---------- UI ----------
+    function updateUI(){
+      elMoney.textContent = fmtMoney(state.money);
+      elTotalMoney.textContent = fmtMoney(state.totalMoney);
+      elLevel.textContent = state.level;
+      elXpText.textContent = `${Math.floor(state.xp)} / ${state.xpToNext}`;
+      elXpBar.style.width = Math.min(100, (state.xp/state.xpToNext)*100)+'%';
+      const lvlBonus = Math.max(0,state.level-1)*1;
+      elLevelBonusText.textContent = `+${lvlBonus.toFixed(0)}%`;
+      const incomePerSec = buildingIncomePerSecond();
+      elMoneyPerSec.textContent = fmt(incomePerSec,2);
+      elPrestige.textContent = state.prestige;
+      elPrestigeMult.textContent = 'x'+state.prestigeMult.toFixed(2);
+      const pgain = prestigeGainForReset();
+      elPrestigeGainPreview.textContent = pgain;
+      prestigeButton.disabled = pgain<=0;
+      elTotalClicks.textContent = state.totalClicks;
+      elTotalUpgrades.textContent = state.totalUpgrades;
+      elGameTime.textContent = formatTime(state.gameTimeSeconds);
+      elSkillPoints.textContent = state.skillPoints;
+      elSkillPointsHeader.textContent = state.skillPoints;
+      elContractsCompleted.textContent = state.contractsCompleted;
+
+      elClickGainPreview.textContent = fmt(clickGain(),2);
+      elClickXpPreview.textContent = fmt(xpGainPerClick(),1);
+      const comboMult = 1 + Math.min(state.comboCount,50)*0.02;
+      elComboMult.textContent = comboMult.toFixed(2);
+      const critChance = Math.min(0.4,0.1 + (state.level-1)*0.01);
+      elCritChance.textContent = (critChance*100).toFixed(0)+'%';
+
+      // buildings values
+      buildingsDef.forEach(b=>{
+        const data=state.buildings[b.id];
+        const costSpan=document.querySelector(`span[data-cost="${b.id}"]`);
+        const ownSpan=document.querySelector(`span[data-owned="${b.id}"]`);
+        const incSpan=document.querySelector(`span[data-inc="${b.id}"]`);
+        if (!costSpan || !ownSpan || !incSpan) return;
+        const cost = buildingNextCost(b) * getCostReductionMult();
+        costSpan.textContent = fmtMoney(cost);
+        ownSpan.textContent = data.count;
+        const perSec = data.count*b.baseIncome*getGlobalIncomeMult();
+        incSpan.textContent = fmt(perSec,2);
+      });
+
+      // click upgrades
+      clickUpgradesDef.forEach(cu=>{
+        const lvl = state.clickUpgrades[cu.id] || 0;
+        const lvlSpan=document.querySelector(`span[data-culevel="${cu.id}"]`);
+        const costSpan=document.querySelector(`span[data-cucost="${cu.id}"]`);
+        if (!lvlSpan || !costSpan) return;
+        const cost = cu.baseCost * Math.pow(2,lvl);
+        lvlSpan.textContent = lvl;
+        costSpan.textContent = fmtMoney(cost);
+      });
+
+      // upgrades
+      upgradesDef.forEach(u=>{
+        const lvl = state.upgrades[u.id] || 0;
+        const costSpan=document.querySelector(`span[data-upcost="${u.id}"]`);
+        if (!costSpan) return;
+        const cost=u.baseCost*Math.pow(1.8,lvl);
+        costSpan.textContent = fmtMoney(cost);
+      });
+
+      // event banner
+      if (state.eventActive){
+        elEventBanner.classList.remove('hidden');
+        elEventBanner.textContent = state.eventName;
+      } else {
+        elEventBanner.classList.add('hidden');
+      }
+
+      // special buff bar
+      if (state.specialActive){
+        elSpecialStatus.textContent = 'Active';
+        const pct = (state.specialTimer/30)*100;
+        elSpecialBar.style.width = Math.max(0,Math.min(100,pct))+'%';
+      } else if (state.specialCooldown>0){
+        elSpecialStatus.textContent = 'Cooldown';
+        const pct = (1 - state.specialCooldown/60)*100;
+        elSpecialBar.style.width = Math.max(0,Math.min(100,pct))+'%';
+      } else {
+        elSpecialStatus.textContent = 'Ready';
+        elSpecialBar.style.width='0%';
+      }
+
+      // contracts panel
+      renderContractPanel();
+      // skills/perks (cheap to re-render)
+      renderSkillsPanel();
+      renderPrestigePerks();
+    }
+
+    function gameLoop(){
+      tick();
+      updateUI();
+    }
+
+    function renderAllStatic(){
+      renderBuildingsPanel();
+      renderClickUpgrades();
+      renderUpgradesPanel();
+      renderSkillsPanel();
+      renderPrestigePerks();
+      renderContractPanel();
+    }
+
+    // ---------- INIT ----------
+    loadGame();
+    if (!state.lastUpdate) state.lastUpdate=Date.now();
+    renderAllStatic();
+    updateUI();
+    setInterval(gameLoop, 200);
+    setInterval(saveGame, 5000);
+  </script>
+</body>
+</html>
