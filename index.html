@@ -2,7 +2,7 @@
 <html lang="en" class="h-full">
 <head>
   <meta charset="UTF-8" />
-  <title>Trades Tycoon Idle – Ultimate</title>
+  <title>Trades Tycoon Idle – Expanded</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -14,8 +14,7 @@
           colors: {
             cash: '#22c55e',
             xp: '#38bdf8',
-            prestige: '#f97316',
-            rep: '#eab308'
+            prestige: '#f97316'
           }
         }
       }
@@ -37,9 +36,9 @@
           🛠️
         </div>
         <div>
-          <h1 class="text-lg font-semibold tracking-tight">Trades Tycoon Idle – Ultimate</h1>
+          <h1 class="text-lg font-semibold tracking-tight">Trades Tycoon Idle</h1>
           <p class="text-xs text-slate-400">
-            Run a construction company: click jobs, hire crews, buy tools, manage staff, prestige & grow.
+            Click jobs, hire trades, run contracts, prestige as a master contractor.
           </p>
         </div>
       </div>
@@ -61,7 +60,7 @@
           <div>
             <div class="flex items-center justify-between gap-2 mb-1">
               <h2 class="text-sm font-semibold flex items-center gap-1.5">
-                <span>📊</span> Company Stats
+                <span>📊</span> Contractor Stats
               </h2>
               <span id="gameTime" class="text-[10px] text-slate-400">0s</span>
             </div>
@@ -70,7 +69,7 @@
             <div class="bg-slate-900 rounded-xl p-3 flex flex-col gap-1">
               <div class="flex items-center justify-between text-xs">
                 <span class="text-slate-300">Cash on hand</span>
-                <span class="text-slate-400">Passive / s: <span id="moneyPerSec">0</span></span>
+                <span class="text-slate-400">/ sec: <span id="moneyPerSec">0</span></span>
               </div>
               <div class="flex items-baseline gap-2">
                 <div class="text-lg font-semibold text-cash-400" id="money">$0</div>
@@ -95,8 +94,8 @@
               </div>
             </div>
 
-            <!-- Prestige + Reputation -->
-            <div class="bg-slate-900 rounded-xl p-3 flex flex-col gap-2 mt-2">
+            <!-- Prestige -->
+            <div class="bg-slate-900 rounded-xl p-3 flex flex-col gap-1 mt-2">
               <div class="flex items-center justify-between text-xs">
                 <span class="text-slate-300 flex items-center gap-1.5">
                   <span>🏆</span> Prestige Reputation
@@ -109,21 +108,13 @@
                   Next reset: <span id="prestigeGainPreview">0</span> rep
                 </div>
               </div>
-
-              <div class="flex items-center justify-between text-xs">
-                <span class="text-slate-300 flex items-center gap-1.5">
-                  <span>⭐</span> Company Reputation
-                </span>
-                <span class="text-slate-400"><span id="repStars">★★★☆☆</span> (<span id="repScore">50</span>)</span>
-              </div>
-              <p class="text-[10px] text-slate-500">
-                Good events raise reputation, bad events lower it. High rep boosts contract payouts.
-              </p>
-
               <button id="prestigeButton"
-                class="text-[11px] mt-1 px-3 py-1.5 rounded-full border border-prestige-500 text-prestige-400 hover:bg-prestige-500/10 disabled:opacity-40 disabled:cursor-not-allowed">
-                Prestige: Start New Company (reset for reputation)
+                class="mt-2 text-[11px] px-3 py-1.5 rounded-full border border-prestige-500 text-prestige-400 hover:bg-prestige-500/10 disabled:opacity-40 disabled:cursor-not-allowed">
+                Prestige: Start a New Company (reset, gain reputation)
               </button>
+              <p class="mt-1 text-[10px] text-slate-500">
+                Resets cash, crews, upgrades & contracts, but reputation boosts all future income.
+              </p>
             </div>
           </div>
 
@@ -159,7 +150,7 @@
               </button>
             </div>
             <p class="text-slate-400">
-              Autosaves every few seconds. Use export/import if you switch browsers or devices.
+              Progress saves automatically. You can also export/import using this code:
             </p>
             <textarea id="saveText"
               class="w-full mt-1 rounded-lg bg-slate-950 border border-slate-700 px-2 py-1 text-[10px] h-16"></textarea>
@@ -184,7 +175,7 @@
                 <span>🧰</span> Job Site
               </h2>
               <p class="text-[11px] text-slate-400">
-                Click to work jobs. Tools, vehicles, staff, contracts and prestige all boost your income.
+                Tap the big button to work. Click power benefits from tools, combos, crits & buffs.
               </p>
             </div>
             <div id="eventBanner"
@@ -214,14 +205,14 @@
             <div class="w-full max-w-xs bg-slate-900 rounded-2xl p-2.5 text-[11px]">
               <div class="flex items-center justify-between mb-1">
                 <span class="text-slate-300 flex items-center gap-1.5">
-                  <span>⚙️</span> Special Tool Mode
+                  <span>⚙️</span> Estimator Mini-Game
                 </span>
                 <span id="specialStatus" class="text-slate-400">Ready</span>
               </div>
               <div class="flex items-center gap-2">
                 <button id="specialButton"
                   class="flex-1 px-2 py-1 rounded-full border border-amber-500/80 text-amber-200 bg-slate-950 hover:bg-amber-500/10">
-                  Activate: 30s x2 income & clicks
+                  Play: Win a temporary boost
                 </button>
               </div>
               <div class="mt-1 h-1.5 rounded-full bg-slate-800 overflow-hidden">
@@ -236,9 +227,7 @@
               <h3 class="text-xs font-semibold text-slate-300 flex items-center gap-1.5">
                 <span>📁</span> Active Contracts
               </h3>
-              <span class="text-[10px] text-slate-400">
-                Reputation increases contract payouts. Don’t waste time sitting idle.
-              </span>
+              <span class="text-[10px] text-slate-400">Bigger jobs = bigger payouts & XP.</span>
             </div>
             <div id="contractPanel" class="bg-slate-900 rounded-2xl p-2.5 text-[11px] space-y-2"></div>
           </div>
@@ -252,7 +241,7 @@
           </div>
         </section>
 
-        <!-- RIGHT: CREWS / TOOLS / UPGRADES / SKILLS -->
+        <!-- RIGHT: CREWS / UPGRADES / SKILLS -->
         <section class="bg-slate-950/80 border border-slate-800 rounded-2xl p-3 sm:p-4 flex flex-col gap-3">
           <div class="flex items-center justify-between mb-2">
             <h2 class="text-sm font-semibold flex items-center gap-1.5">
@@ -265,17 +254,34 @@
             <button class="subtab-btn px-3 py-1.5 rounded-full bg-slate-800 text-slate-100 font-medium"
                     data-panel="buildings">Crews</button>
             <button class="subtab-btn px-3 py-1.5 rounded-full text-slate-400"
-                    data-panel="gear">Tools & Vehicles</button>
-            <button class="subtab-btn px-3 py-1.5 rounded-full text-slate-400"
-                    data-panel="upgrades">Upgrades & Staff</button>
-            <button class="subtab-btn px-3 py-1.5 rounded-full text-slate-400"
+                    data-panel="upgrades">Upgrades</button>
+                        <button class="subtab-btn px-3 py-1.5 rounded-full text-slate-400"
+                    data-panel="licenses">Licenses</button>
+<button class="subtab-btn px-3 py-1.5 rounded-full text-slate-400"
                     data-panel="skills">Skills & Prestige</button>
           </div>
 
           <!-- Panels -->
           <div id="panel-buildings" class="flex-1 scroll-y space-y-2 text-[11px]"></div>
-          <div id="panel-gear" class="flex-1 scroll-y space-y-2 text-[11px] hidden"></div>
           <div id="panel-upgrades" class="flex-1 scroll-y space-y-2 text-[11px] hidden"></div>
+          <div class="bg-slate-900 rounded-xl p-3 mt-2">
+            <div class="text-xs font-semibold mb-1 flex items-center gap-1.5"><span>🏢</span> Office & Staff</div>
+            <div class="text-[10px] text-slate-400 mb-2">
+              Upgrade your office to unlock staff slots. Hiring a role uses 1 slot; upgrading increases its level.
+            </div>
+            <div id="staffRoleList" class="space-y-2"></div>
+          </div>
+
+          <div class="bg-slate-900 rounded-xl p-3 mt-2">
+            <div class="text-xs font-semibold mb-1 flex items-center gap-1.5"><span>🚚</span> Supplier Contracts</div>
+            <div class="text-[10px] text-slate-400 mb-2">
+              Sign supplier agreements to stabilize material prices. Permanent until you prestige.
+            </div>
+            <div id="supplierList" class="space-y-2"></div>
+          </div>
+
+          <div id="panel-licenses class="flex-1 scroll-y space-y-2 text-[11px] hidden"></div>
+
           <div id="panel-skills" class="flex-1 scroll-y space-y-2 text-[11px] hidden">
             <div class="bg-slate-900 rounded-xl p-3">
               <div class="flex items-center justify-between mb-1">
@@ -287,7 +293,7 @@
                 </span>
               </div>
               <p class="text-slate-400 mb-2">
-                You gain 1 skill point every 5 levels. Skills are permanent, even after prestige.
+                Gain 1 skill point every 5 levels. Skills are permanent across prestige.
               </p>
               <div id="skillList" class="space-y-2"></div>
             </div>
@@ -297,7 +303,7 @@
                 <span class="font-semibold text-xs flex items-center gap-1.5">
                   <span>🌟</span> Prestige Perks
                 </span>
-                <span class="text-slate-400 text-[11px]">Unlocked with prestige reputation.</span>
+                <span class="text-slate-400 text-[11px]">Requires certain prestige levels.</span>
               </div>
               <div id="prestigePerkList" class="space-y-2"></div>
             </div>
@@ -309,35 +315,43 @@
   </main>
 
   <footer class="border-t border-slate-800 text-[10px] text-slate-500 py-2 text-center">
-    Trades Tycoon Idle – saves in this browser using localStorage. For fun only, not real jobsite math.
+    Trades Tycoon Idle – data is stored in your browser. For fun only, not real jobsite math.
   </footer>
 
   <!-- GAME SCRIPT -->
   <script>
-    // -------- THEME --------
-    (function initTheme(){
-      const saved = localStorage.getItem('tradesTheme');
+    // ---------- THEME ----------
+    (function initTheme() {
+      const saved = localStorage.getItem('tradesIdleTheme');
       const root = document.documentElement;
       if (!saved || saved === 'dark') root.classList.add('dark');
       else root.classList.remove('dark');
+      updateThemeIndicator();
     })();
-    function updateThemeIndicator(){
+
+    function updateThemeIndicator() {
       const isDark = document.documentElement.classList.contains('dark');
       const icon = document.getElementById('themeIcon');
       const label = document.getElementById('themeLabel');
       if (!icon || !label) return;
-      if (isDark){ icon.textContent='☀️'; label.textContent='Light'; }
-      else { icon.textContent='🌙'; label.textContent='Dark'; }
+      if (isDark) {
+        icon.textContent = '☀️';
+        label.textContent = 'Light';
+      } else {
+        icon.textContent = '🌙';
+        label.textContent = 'Dark';
+      }
     }
-    updateThemeIndicator();
-    document.getElementById('themeToggle').addEventListener('click',()=>{
+
+    document.getElementById('themeToggle').addEventListener('click', () => {
       const root = document.documentElement;
       const isDark = root.classList.toggle('dark');
-      localStorage.setItem('tradesTheme', isDark?'dark':'light');
+      localStorage.setItem('tradesIdleTheme', isDark ? 'dark' : 'light');
       updateThemeIndicator();
     });
 
-    // -------- DEFINITIONS --------
+    // ---------- DEFINITIONS ----------
+
     const buildingsDef = [
       { id:'helper',   name:'Apprentice Helper', emoji:'🧑‍🔧', desc:'Basic extra set of hands on site.', baseCost:15,   costMult:1.15, baseIncome:0.5, unlockLevel:1 },
       { id:'carp',     name:'Carpentry Crew',    emoji:'🪚',   desc:'Frames walls, decks, and trim.',   baseCost:100,  costMult:1.18, baseIncome:4,   unlockLevel:2 },
@@ -346,65 +360,131 @@
       { id:'hvac',     name:'HVAC Crew',         emoji:'🌬️',  desc:'Ducts, furnaces, AC.',            baseCost:6000, costMult:1.25, baseIncome:180, unlockLevel:5 },
       { id:'concrete', name:'Concrete Crew',     emoji:'🚧',   desc:'Slabs, footings, driveways.',     baseCost:20000,costMult:1.27, baseIncome:550, unlockLevel:6 },
       { id:'roof',     name:'Roofing Crew',      emoji:'🏠',   desc:'Tear-off & shingles.',           baseCost:60000,costMult:1.3,  baseIncome:1700,unlockLevel:7 },
-      { id:'drywall',  name:'Drywall Crew',      emoji:'🧱',   desc:'Hang & finish board.',            baseCost:90000,costMult:1.32, baseIncome:2600,unlockLevel:8 },
-      { id:'paint',    name:'Paint Crew',        emoji:'🎨',   desc:'Prime & paint everything.',       baseCost:140000,costMult:1.33, baseIncome:3800,unlockLevel:9 },
-      { id:'floor',    name:'Flooring Crew',     emoji:'🪵',   desc:'Hardwood & LVP installs.',        baseCost:320000,costMult:1.35, baseIncome:8300,unlockLevel:10 }
-    ];
-
-    const toolsDef = [
-      { id:'hammer',   name:'Pro Hammer',       emoji:'🔨', desc:'Click power +20%.', baseCost:100,  type:'clickMult', value:0.20 },
-      { id:'nailgun',  name:'Nail Gun',         emoji:'🔫', desc:'Click power +40%.', baseCost:600,  type:'clickMult', value:0.40 },
-      { id:'saw',      name:'Circular Saw',     emoji:'🪚', desc:'Click power +60%.', baseCost:2500, type:'clickMult', value:0.60 },
-      { id:'lasers',   name:'Laser Measure',    emoji:'📏', desc:'XP per click +30%.', baseCost:1800, type:'xpMult',   value:0.30 }
-    ];
-
-    const vehiclesDef = [
-      { id:'pickup',   name:'Work Pickup',      emoji:'🚚', desc:'Crew income +10%.', baseCost:5000,  type:'incomeMult', value:0.10 },
-      { id:'trailer',  name:'Tool Trailer',     emoji:'🚛', desc:'Crew income +15%.', baseCost:16000, type:'incomeMult', value:0.15 },
-      { id:'boxtruck', name:'Box Truck',        emoji:'🚚', desc:'Crew income +25%.', baseCost:60000, type:'incomeMult', value:0.25 }
-    ];
-
-    const staffDef = [
-      { id:'foreman',   name:'Jobsite Foreman',  emoji:'👷', desc:'Crews work +15% faster.',  baseCost:10000, type:'incomeMult', value:0.15 },
-      { id:'accountant',name:'Accountant',       emoji:'🧾', desc:'Building costs -10%.',     baseCost:22000, type:'costReduction', value:0.10 },
-      { id:'sales',     name:'Sales Rep',        emoji:'🤝', desc:'Contracts pay +15%.',      baseCost:26000, type:'contractMult', value:0.15 }
-    ];
-
-    const upgradesDef = [
-      { id:'betterBids',  name:'Better Bidding',  emoji:'📑', desc:'All crew income +10%.',     baseCost:500,   type:'incomeMult',  value:0.10, maxLevel:10 },
-      { id:'safety',      name:'Safety Training', emoji:'🦺', desc:'Workers stay efficient.',   baseCost:800,   type:'incomeMult',  value:0.05, maxLevel:20 },
-      { id:'marketing',   name:'Marketing Push',  emoji:'📣', desc:'Click power +20%.',         baseCost:1200,  type:'clickMult',   value:0.20, maxLevel:10 },
-      { id:'bulk',        name:'Bulk Discounts',  emoji:'📦', desc:'Crew cost -5%.',            baseCost:8000,  type:'costReduction', value:0.05,maxLevel:5 },
-      { id:'insAgent',    name:'Insurance Agent', emoji:'📄', desc:'Softens negative events.',  baseCost:20000, type:'eventMitigation', value:0.30,maxLevel:5 }
+      { id:'drywall',  name:'Drywall Crew',      emoji:'🧱',   desc:'Hang & mud drywall.',            baseCost:90000,costMult:1.32, baseIncome:2600,unlockLevel:8 },
+      { id:'paint',    name:'Paint Crew',        emoji:'🎨',   desc:'Prime & paint interiors.',        baseCost:140000,costMult:1.33, baseIncome:3800,unlockLevel:9 },
+      { id:'tile',     name:'Tile Crew',         emoji:'🧱',   desc:'Tile showers & floors.',          baseCost:210000,costMult:1.34, baseIncome:5600,unlockLevel:10 },
+      { id:'floor',    name:'Flooring Crew',     emoji:'🪵',   desc:'Hardwood & LVP installs.',        baseCost:320000,costMult:1.35, baseIncome:8300,unlockLevel:11 },
+      { id:'finish',   name:'Finish Carpentry',  emoji:'🪚',   desc:'Trim, doors, built-ins.',         baseCost:480000,costMult:1.36, baseIncome:12500,unlockLevel:12 },
+      { id:'insul',    name:'Insulation Crew',   emoji:'🧥',   desc:'Bats, spray foam, air sealing.',  baseCost:700000,costMult:1.37, baseIncome:18000,unlockLevel:13 }
     ];
 
     const clickUpgradesDef = [
-      { id:'toolbelt',   name:'Bigger Toolbelt', emoji:'🧰', desc:'Click income +50%.', baseCost:50,   perLevelMult:0.50 },
-      { id:'powertools', name:'Power Tools',     emoji:'🔧', desc:'Click income x2 per level.', baseCost:400, perLevelMult:1.00 },
-      { id:'truckClick', name:'Side Jobs Truck', emoji:'🚚', desc:'Click income +150%.', baseCost:2000, perLevelMult:1.50 }
+      { id:'toolbelt',   name:'Upgrade Toolbelt', emoji:'🧰', desc:'Slight boost to click income.', baseCost:50,   perLevelClickMult:0.5 },
+      { id:'powertools', name:'Buy Power Tools',  emoji:'🔧', desc:'Your own work is much faster.', baseCost:300,  perLevelClickMult:1.5 },
+      { id:'truck',      name:'Work Truck',       emoji:'🚚', desc:'Take on larger side jobs.',     baseCost:2000, perLevelClickMult:5 },
+      { id:'trailers',   name:'Tool Trailers',    emoji:'🚛', desc:'More gear, more productivity.', baseCost:10000,perLevelClickMult:10 }
+    ];
+
+    const upgradesDef = [
+      { id:'betterBidding',  name:'Better Bidding',    emoji:'📑', desc:'All crew income +10%.',                   baseCost:500,   type:'globalIncomeMult', value:0.10, maxLevel:10 },
+      { id:'safetyTraining', name:'Safety Training',   emoji:'🦺', desc:'Workers stay efficient: income +5%.',      baseCost:800,   type:'globalIncomeMult', value:0.05, maxLevel:20 },
+      { id:'projectManager', name:'Project Manager',   emoji:'📋', desc:'Reduces chaos: income +25%.',              baseCost:5000,  type:'globalIncomeMult', value:0.25, maxLevel:5 },
+      { id:'marketing',      name:'Yard Signs & Ads',  emoji:'📣', desc:'More leads: click power +20%.',            baseCost:1200,  type:'clickMult',        value:0.20, maxLevel:10 },
+      { id:'bulkDiscounts',  name:'Bulk Discounts',    emoji:'📦', desc:'Material costs down: crew cost -5%.',      baseCost:8000,  type:'costReduction',    value:0.05, maxLevel:5 },
+      { id:'insurance',      name:'Insurance Agent',   emoji:'📄', desc:'Cushions bad events: less negative impact.',baseCost:20000, type:'eventMitigation',  value:0.3,  maxLevel:5 }
     ];
 
     const skillsDef = [
-      { id:'skill_click',  name:'Hands-On Expert',  emoji:'✋', desc:'Click income +15%.',  type:'clickMult', value:0.15 },
-      { id:'skill_income', name:'Site Foreman',     emoji:'🧱', desc:'Crew income +10%.',  type:'incomeMult',value:0.10 },
-      { id:'skill_xp',     name:'Fast Learner',     emoji:'📘', desc:'XP gain +20%.',      type:'xpMult',    value:0.20 }
+      { id:'skill_click',  name:'Hands-On Expert',  emoji:'✋', desc:'Click income +15% permanently.', type:'clickMult', value:0.15 },
+      { id:'skill_income', name:'Jobsite Foreman',  emoji:'🧱', desc:'Passive income +10% permanently.', type:'incomeMult', value:0.10 },
+      { id:'skill_xp',     name:'Fast Learner',     emoji:'📘', desc:'XP gains +20% permanently.',     type:'xpMult',    value:0.20 }
     ];
 
     const prestigePerksDef = [
-      { id:'pp_construction', name:'Construction Branch', emoji:'🏗️', desc:'+5% global income. Req prestige 5.',  type:'incomeMult', value:0.05, requiredPrestige:5 },
-      { id:'pp_management',   name:'Management Branch',   emoji:'📊', desc:'+10% crew income. Req prestige 10.',  type:'crewMult',   value:0.10, requiredPrestige:10 },
-      { id:'pp_tools',        name:'Tool Mastery',        emoji:'🛠️', desc:'+10% click income. Req prestige 15.', type:'clickMult',  value:0.10, requiredPrestige:15 }
+      { id:'pp_contractor', name:'Trusted Contractor',   emoji:'⭐', desc:'+5% global income. Requires prestige 5.',   type:'incomeMult', value:0.05, requiredPrestige:5 },
+      { id:'pp_management', name:'Lean Management',      emoji:'📊', desc:'+10% crew income. Requires prestige 10.',  type:'crewMult',   value:0.10, requiredPrestige:10 },
+      { id:'pp_brand',      name:'Known Brand',          emoji:'🏙️', desc:'+10% click income. Requires prestige 15.', type:'clickMult',  value:0.10, requiredPrestige:15 }
     ];
 
     const contractsDef = [
-      { id:'smallRepair',  name:'Small Repair',         emoji:'🔧', desc:'Fix doors, patch drywall.',      duration:45,   rewardMoney:300,   rewardXp:30,   repGain:1, unlockLevel:1 },
-      { id:'bathRefresh',  name:'Bathroom Refresh',     emoji:'🚿', desc:'Vanity, fixtures, paint.',       duration:120,  rewardMoney:1500,  rewardXp:120,  repGain:2, unlockLevel:3 },
-      { id:'kitchen',      name:'Kitchen Remodel',      emoji:'🍽️', desc:'Cabinets, counters, tile.',     duration:300,  rewardMoney:8500,  rewardXp:550,  repGain:4, unlockLevel:5 },
-      { id:'deck',         name:'Deck Build',           emoji:'🪵', desc:'Build a big backyard deck.',     duration:420,  rewardMoney:18000, rewardXp:1200, repGain:5, unlockLevel:7 },
-      { id:'fullHouse',    name:'Full House Build',     emoji:'🏡', desc:'From dirt to keys.',             duration:900,  rewardMoney:90000, rewardXp:3500, repGain:8, unlockLevel:10 }
+      { id:'smallRepair',  name:'Small Repair',          emoji:'🔧', desc:'Fix a door, patch some drywall.', duration:45,   rewardMoney:300,    rewardXp:30,   unlockLevel:1 },
+      { id:'bathRefresh',  name:'Bathroom Refresh',      emoji:'🚿', desc:'New vanity, light, paint.',       duration:120,  rewardMoney:1500,   rewardXp:120,  unlockLevel:3 , requiredLicenses: ["general"] },
+      { id:'kitchen',      name:'Kitchen Remodel',       emoji:'🍽️', desc:'Cabinets, counters, tile.',      duration:300,  rewardMoney:8500,   rewardXp:550,  unlockLevel:5 , requiredLicenses: ["general"] },
+      { id:'deck',         name:'New Deck Build',        emoji:'🪵', desc:'Frame & build multi-level deck.', duration:420,  rewardMoney:18000,  rewardXp:1200, unlockLevel:7 , requiredLicenses: ["general"] },
+      { id:'fullHouse',    name:'Full House Build',      emoji:'🏡', desc:'From dirt to keys.',              duration:900,  rewardMoney:90000,  rewardXp:3500, unlockLevel:10 , requiredLicenses: ["general"] },
+      { id:'commercial',   name:'Commercial Build-Out',  emoji:'🏢', desc:'Restaurant or shop interior.',    duration:1500, rewardMoney:250000, rewardXp:8000, unlockLevel:13 , requiredLicenses: ["general", "osha"] }
+      ,
+      { id:'commercialOffice', name:'Commercial Office Build', emoji:'🏢', desc:'Build out a small commercial office suite.', duration:780, rewardMoney:52000, rewardXp:2600, repGain:7, unlockLevel:10, requiredLicenses:['general','osha'], requiredOfficeLevel:2 },
+      { id:'industrialRetrofit', name:'Industrial Retrofit', emoji:'🏭', desc:'Upgrade systems in an industrial facility.', duration:900, rewardMoney:78000, rewardXp:3200, repGain:8, unlockLevel:12, requiredLicenses:['general','electrical','osha'], requiredOfficeLevel:3, preferredSuppliers:['steel','electrical'] },
+      { id:'schoolRenovation', name:'School Renovation', emoji:'🏫', desc:'Modernize classrooms and utilities.', duration:1020, rewardMoney:92000, rewardXp:3800, repGain:9, unlockLevel:13, requiredLicenses:['general','plumbing','osha'], requiredOfficeLevel:3, preferredSuppliers:['lumber','concrete'] },
+      { id:'mixedUse', name:'Mixed-Use Development', emoji:'🏗️', desc:'Multi-unit build with commercial + residential.', duration:1380, rewardMoney:160000, rewardXp:5200, repGain:12, unlockLevel:15, requiredLicenses:['general','electrical','plumbing','osha'], requiredOfficeLevel:4, preferredSuppliers:['lumber','concrete','steel','electrical'] }
+
+
+
+    // ---------- LICENSES ----------
+    // Balanced: one-time purchase + level requirement + scaling cost by your total earned
+    // Licenses unlock contracts and reduce inspection penalties.
+    const licensesDef = [
+      { id:'general',     name:'General Contractor', emoji:'🏗️', reqLevel:3,  baseCost:2500,  desc:'Unlocks larger residential contracts and protects against GC fines.' },
+      { id:'electrical',  name:'Electrical License', emoji:'⚡', reqLevel:6,  baseCost:12000, desc:'Unlocks electrical-heavy contracts and reduces electrical inspection fines.' },
+      { id:'plumbing',    name:'Plumbing License',   emoji:'🚰', reqLevel:7,  baseCost:16000, desc:'Unlocks plumbing-heavy contracts and reduces plumbing inspection fines.' },
+      { id:'hvac',        name:'HVAC Certification', emoji:'🌬️', reqLevel:9,  baseCost:28000, desc:'Unlocks HVAC contracts and reduces HVAC inspection fines.' },
+      { id:'heavy',       name:'Heavy Equipment',    emoji:'🚜', reqLevel:10, baseCost:42000, desc:'Unlocks excavation/demo contracts and reduces equipment safety fines.' },
+      { id:'osha',        name:'OSHA Safety',        emoji:'🦺', reqLevel:5,  baseCost:8000,  desc:'Reduces all negative event impact and inspection fines.' }
     ];
 
-    // -------- STATE --------
+    // ---------- WEATHER & MATERIALS (Mild) ----------
+    // Mild swings: generally +/-10% impact. Designed to add flavor without ruining balance.
+    const weatherDef = [
+      { id:'clear',   name:'Clear Skies',        emoji:'☀️', incomeMult:1.03, clickMult:1.02, contractMult:1.03 },
+      { id:'cloudy',  name:'Cloudy',            emoji:'☁️', incomeMult:1.00, clickMult:1.00, contractMult:1.00 },
+      { id:'rain',    name:'Rain',              emoji:'🌧️', incomeMult:0.94, clickMult:0.98, contractMult:0.96 },
+      { id:'wind',    name:'Windy',             emoji:'🌬️', incomeMult:0.97, clickMult:0.99, contractMult:0.98 },
+      { id:'heat',    name:'Heat Wave',         emoji:'🔥', incomeMult:0.95, clickMult:0.97, contractMult:0.96 },
+      { id:'cold',    name:'Cold Snap',         emoji:'❄️', incomeMult:0.95, clickMult:0.98, contractMult:0.96 }
+    ];
+    const materialsDef = [
+      { id:'lumber',    name:'Lumber',    emoji:'🪵', weight:0.40 },
+      { id:'concrete',  name:'Concrete',  emoji:'🧱', weight:0.25 },
+      { id:'steel',     name:'Steel',     emoji:'⛓️', weight:0.20 },
+      { id:'electrical',name:'Electrical',emoji:'🔌', weight:0.15 }
+    ];
+
+    
+
+    // ---------- SUPPLIER CONTRACTS ----------
+    const suppliersDef = [
+      { id:'lumber',     name:'Lumber Supplier',     emoji:'🪵', baseCost:45000,  desc:'Stabilizes lumber prices near baseline (reduces swings).' },
+      { id:'concrete',   name:'Concrete Supplier',   emoji:'🧱', baseCost:70000,  desc:'Stabilizes concrete prices near baseline (reduces swings).' },
+      { id:'steel',      name:'Steel Supplier',      emoji:'⛓️', baseCost:85000,  desc:'Stabilizes steel prices near baseline (reduces swings).' },
+      { id:'electrical', name:'Electrical Supplier', emoji:'🔌', baseCost:65000,  desc:'Stabilizes electrical material prices near baseline (reduces swings).' }
+    ];
+    function hasSupplier(id){ return !!(state.suppliers && state.suppliers[id]); }
+    function supplierCost(s){
+      // Accountants negotiate better deals
+      const accountantLvl = staffLevel('accountant');
+      const discount = Math.min(0.35, 0.03*accountantLvl); // up to 35%
+      // Mild scale with lifetime money
+      const scale = 1 + Math.min(3, Math.pow(Math.max(0,state.totalMoney)/600000, 0.25));
+      return s.baseCost * scale * (1 - discount);
+    }
+function clamp(n, a, b){ return Math.max(a, Math.min(b, n)); }
+    function pickWeather(){
+      // Bias to normal conditions
+      const r = Math.random();
+      if (r < 0.40) return 'clear';
+      if (r < 0.70) return 'cloudy';
+      if (r < 0.80) return 'wind';
+      if (r < 0.88) return 'rain';
+      if (r < 0.94) return 'cold';
+      return 'heat';
+    }
+
+    function getWeather(){ return weatherDef.find(w=>w.id===state.weatherId) || weatherDef[1]; }
+    function materialsIndex(){
+      // Weighted index where 1.00 is baseline. Mild drift keeps it around 0.90–1.10.
+      let idx = 0;
+      let wsum = 0;
+      materialsDef.forEach(m=>{
+        const p = (state.materials && typeof state.materials[m.id]==='number') ? state.materials[m.id] : 1;
+        idx += p * m.weight;
+        wsum += m.weight;
+      });
+      return (wsum>0)? (idx/wsum) : 1;
+    }
+
+
+    // ---------- STATE ----------
     const defaultState = {
       money: 0,
       totalMoney: 0,
@@ -413,32 +493,32 @@
       xpToNext: 100,
       prestige: 0,
       prestigeMult: 1,
-      repScore: 50, // 0-100
+      licenses: {},
       clickBase: 1,
-      clickMultBase: 1,
+      clickMult: 1,
       xpBasePerClick: 1,
-      xpMultBase: 1,
+      xpMult: 1,
       totalClicks: 0,
       totalUpgrades: 0,
-      contractsCompleted: 0,
       gameTimeSeconds: 0,
-      lastUpdate: Date.now(),
-
       buildings: {},
-      tools: {},
-      vehicles: {},
-      staff: {},
       upgrades: {},
       clickUpgrades: {},
       skills: {},
       prestigePerks: {},
-
       skillPoints: 0,
+
+      // office & staff
+      officeLevel: 0,
+      staff: {},
+
+      lastUpdate: Date.now(),
 
       // contracts
       currentContractId: null,
       currentContractTimeLeft: 0,
       currentContractDuration: 0,
+      contractsCompleted: 0,
 
       // events
       eventActive: false,
@@ -447,30 +527,88 @@
       eventTimer: 0,
       eventType: null,
 
-      // combo / crit
+      // combo
       comboCount: 0,
       comboTimer: 0,
 
-      // special buff
+      // special tool buff
       specialActive: false,
       specialTimer: 0,
       specialCooldown: 0
     };
 
     let state = structuredClone(defaultState);
-    buildingsDef.forEach(b => state.buildings[b.id] = { count:0, bought:0 });
-    toolsDef.forEach(t => state.tools[t.id] = 0);
-    vehiclesDef.forEach(v => state.vehicles[v.id] = 0);
-    staffDef.forEach(s => state.staff[s.id] = 0);
+    
+    // initialize collections
+    licensesDef.forEach(l => { if (!state.licenses) state.licenses = {}; if (typeof state.licenses[l.id] !== 'boolean') state.licenses[l.id] = false; });
+
+    staffRolesDef.forEach(r => { if (!state.staff) state.staff = {}; if (typeof state.staff[r.id] !== 'number') state.staff[r.id] = 0; });
+buildingsDef.forEach(b => state.buildings[b.id] = {count:0,bought:0});
     upgradesDef.forEach(u => state.upgrades[u.id] = 0);
     clickUpgradesDef.forEach(cu => state.clickUpgrades[cu.id] = 0);
     skillsDef.forEach(s => state.skills[s.id] = false);
     prestigePerksDef.forEach(p => state.prestigePerks[p.id] = false);
 
-    const SAVE_KEY = 'TradesTycoonUltimate_v1';
+    // ---------- SAVE / LOAD ----------
+    const SAVE_KEY = 'TradesTycoonIdle_v1';
 
-    // -------- HELPERS --------
-    function fmt(num, decimals=2){
+    function loadGame() {
+      try {
+        const raw = localStorage.getItem(SAVE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        state = structuredClone(defaultState);
+        Object.assign(state, parsed);
+
+        if (!state.buildings) state.buildings = {};
+        buildingsDef.forEach(b => {
+          if (!state.buildings[b.id]) state.buildings[b.id] = {count:0,bought:0};
+        });
+
+        if (!state.upgrades) state.upgrades = {};
+        upgradesDef.forEach(u => { if (typeof state.upgrades[u.id] !== 'number') state.upgrades[u.id] = 0; });
+
+        if (!state.clickUpgrades) state.clickUpgrades = {};
+        clickUpgradesDef.forEach(cu => { if (typeof state.clickUpgrades[cu.id] !== 'number') state.clickUpgrades[cu.id] = 0; });
+
+        if (!state.skills) state.skills = {};
+        skillsDef.forEach(s => { if (typeof state.skills[s.id] !== 'boolean') state.skills[s.id] = false; });
+
+        if (!state.prestigePerks) state.prestigePerks = {};
+        prestigePerksDef.forEach(p => { if (typeof state.prestigePerks[p.id] !== 'boolean') state.prestigePerks[p.id] = false; });
+
+        if (!state.lastUpdate) state.lastUpdate = Date.now();
+      
+        // restore weather/materials for old saves
+        if (!state.weatherId) state.weatherId = 'cloudy';
+        if (typeof state.weatherTimer !== 'number') state.weatherTimer = 180;
+        if (!state.materials) state.materials = { lumber:1, concrete:1, steel:1, electrical:1 };
+        ['lumber','concrete','steel','electrical'].forEach(k=>{
+          if (typeof state.materials[k] !== 'number') state.materials[k] = 1;
+        });
+
+
+        // restore office/staff for old saves
+        if (typeof state.officeLevel !== 'number') state.officeLevel = 0;
+        if (!state.staff) state.staff = {};
+        staffRolesDef.forEach(r=>{ if (typeof state.staff[r.id] !== 'number') state.staff[r.id] = 0; });
+
+        // restore suppliers for old saves
+        if (!state.suppliers) state.suppliers = { lumber:false, concrete:false, steel:false, electrical:false };
+        ['lumber','concrete','steel','electrical'].forEach(k=>{
+          if (typeof state.suppliers[k] !== 'boolean') state.suppliers[k] = false;
+        });
+} catch(e){ console.error(e); }
+    }
+
+    function saveGame() {
+      try {
+        localStorage.setItem(SAVE_KEY, JSON.stringify(state));
+      } catch(e){ console.error(e); }
+    }
+
+    // ---------- FORMAT HELPERS ----------
+    function fmt(num, decimals=2) {
       if (!isFinite(num)) return '0';
       if (num >= 1e12) return (num/1e12).toFixed(decimals)+'T';
       if (num >= 1e9)  return (num/1e9).toFixed(decimals)+'B';
@@ -489,225 +627,135 @@
       return `${s}s`;
     }
 
-    // -------- SAVE / LOAD --------
-    function loadGame(){
-      try{
-        const raw = localStorage.getItem(SAVE_KEY);
-        if (!raw) return;
-        const parsed = JSON.parse(raw);
-        state = structuredClone(defaultState);
-        Object.assign(state, parsed);
-
-        // restore missing structures safely
-        if (!state.buildings) state.buildings = {};
-        buildingsDef.forEach(b=>{
-          if (!state.buildings[b.id]) state.buildings[b.id] = {count:0,bought:0};
-        });
-        if (!state.tools) state.tools = {};
-        toolsDef.forEach(t=>{ if (typeof state.tools[t.id]!=='number') state.tools[t.id]=0; });
-
-        if (!state.vehicles) state.vehicles = {};
-        vehiclesDef.forEach(v=>{ if (typeof state.vehicles[v.id]!=='number') state.vehicles[v.id]=0; });
-
-        if (!state.staff) state.staff = {};
-        staffDef.forEach(s=>{ if (typeof state.staff[s.id]!=='number') state.staff[s.id]=0; });
-
-        if (!state.upgrades) state.upgrades = {};
-        upgradesDef.forEach(u=>{ if (typeof state.upgrades[u.id]!=='number') state.upgrades[u.id]=0; });
-
-        if (!state.clickUpgrades) state.clickUpgrades = {};
-        clickUpgradesDef.forEach(cu=>{ if (typeof state.clickUpgrades[cu.id]!=='number') state.clickUpgrades[cu.id]=0; });
-
-        if (!state.skills) state.skills = {};
-        skillsDef.forEach(s=>{ if (typeof state.skills[s.id]!=='boolean') state.skills[s.id]=false; });
-
-        if (!state.prestigePerks) state.prestigePerks = {};
-        prestigePerksDef.forEach(p=>{ if (typeof state.prestigePerks[p.id]!=='boolean') state.prestigePerks[p.id]=false; });
-
-        if (!state.lastUpdate) state.lastUpdate = Date.now();
-
-        // offline earnings
-        const now=Date.now();
-        const diffSec = Math.min(8*3600, Math.max(0,(now - state.lastUpdate)/1000));
-        const passive = buildingIncomePerSecond();
-        const offlineMoney = passive * diffSec * 0.5; // 50% effectiveness offline
-        if (offlineMoney > 0.1){
-          addMoney(offlineMoney);
-        }
-        state.lastUpdate = now;
-      }catch(e){
-        console.error('Load error', e);
-      }
-    }
-
-    function saveGame(){
-      try{
-        localStorage.setItem(SAVE_KEY, JSON.stringify(state));
-      }catch(e){
-        console.error('Save error', e);
-      }
-    }
-
-    // -------- MULTIPLIERS --------
-    function getIncomeMult(){
+    // ---------- MULTIPLIERS ----------
+    function getGlobalIncomeMult() {
       let mult = 1;
-
       // upgrades
-      upgradesDef.forEach(u=>{
+      upgradesDef.forEach(u => {
         const lvl = state.upgrades[u.id] || 0;
         if (!lvl) return;
-        if (u.type === 'incomeMult') mult *= (1 + u.value * lvl);
+        if (u.type === 'globalIncomeMult') mult *= (1 + u.value * lvl);
       });
-
-      // vehicles & staff
-      vehiclesDef.forEach(v=>{
-        const lvl = state.vehicles[v.id] || 0;
-        if (!lvl) return;
-        if (v.type === 'incomeMult') mult *= (1 + v.value * lvl);
-      });
-      staffDef.forEach(s=>{
-        const lvl = state.staff[s.id] || 0;
-        if (!lvl) return;
-        if (s.type === 'incomeMult') mult *= (1 + s.value * lvl);
-      });
-
       // skills
-      skillsDef.forEach(s=>{
-        if (state.skills[s.id] && s.type==='incomeMult') mult *= (1 + s.value);
+      skillsDef.forEach(s => {
+        if (state.skills[s.id] && s.type === 'incomeMult') mult *= (1 + s.value);
       });
-
       // prestige perks
-      prestigePerksDef.forEach(p=>{
-        if (!state.prestigePerks[p.id]) return;
-        if (p.type==='incomeMult' || p.type==='crewMult') mult *= (1 + p.value);
+      prestigePerksDef.forEach(p => {
+        if (state.prestigePerks[p.id] && p.type === 'incomeMult') mult *= (1 + p.value);
+        if (state.prestigePerks[p.id] && p.type === 'crewMult') mult *= (1 + p.value);
       });
-
       // level bonus
-      const lvlBonus = Math.max(0,state.level-1)*0.01;
+      const lvlBonus = Math.max(0, state.level-1)*0.01;
       mult *= (1 + lvlBonus);
-
-      // prestige general
+      // prestige multiplier
       mult *= state.prestigeMult;
-
-      // event
+      // special event buff
       mult *= state.eventMultiplier || 1;
-
-      // special buff
-      if (state.specialActive) mult *= 2;
-
+      // special tool buff
+      if (state.specialActive) mult *= (state.specialMiniMult || 2);
       return mult;
     }
 
-    function getClickMult(){
-      let mult = state.clickMultBase;
-
+    function getClickMult() {
+      let mult = state.clickMult;
       // click upgrades
-      clickUpgradesDef.forEach(cu=>{
+      clickUpgradesDef.forEach(cu => {
         const lvl = state.clickUpgrades[cu.id] || 0;
         if (!lvl) return;
-        mult *= (1 + cu.perLevelMult * lvl);
+        mult *= (1 + cu.perLevelClickMult * lvl);
       });
-
-      // tools
-      toolsDef.forEach(t=>{
-        const lvl = state.tools[t.id] || 0;
-        if (!lvl) return;
-        if (t.type==='clickMult') mult *= (1 + t.value * lvl);
-      });
-
-      // upgrades
-      upgradesDef.forEach(u=>{
+      // upgrades type clickMult
+      upgradesDef.forEach(u => {
         const lvl = state.upgrades[u.id] || 0;
         if (!lvl) return;
-        if (u.type==='clickMult') mult *= (1 + u.value * lvl);
+        if (u.type === 'clickMult') mult *= (1 + u.value * lvl);
       });
-
-      // skills & perks
-      skillsDef.forEach(s=>{ if (state.skills[s.id] && s.type==='clickMult') mult *= (1+s.value); });
-      prestigePerksDef.forEach(p=>{ if (state.prestigePerks[p.id] && p.type==='clickMult') mult *= (1+p.value); });
-
+      // skills
+      skillsDef.forEach(s => {
+        if (state.skills[s.id] && s.type === 'clickMult') mult *= (1 + s.value);
+      });
+      // prestige perks
+      prestigePerksDef.forEach(p => {
+        if (state.prestigePerks[p.id] && p.type === 'clickMult') mult *= (1 + p.value);
+      });
       // prestige global
       mult *= state.prestigeMult;
-
+      
+      mult *= officeBonusClick;
+// level small bonus
+      mult *= (1 + Math.max(0, state.level-1)*0.005);
       // combo
       const comboMult = 1 + Math.min(state.comboCount,50)*0.02;
       mult *= comboMult;
-
       // event & special
       mult *= state.eventMultiplier || 1;
-      if (state.specialActive) mult *= 2;
-
+      if (state.specialActive) mult *= (state.specialMiniMult || 2);
       return mult;
     }
 
-    function getXpMult(){
-      let mult = state.xpMultBase;
-      toolsDef.forEach(t=>{
-        const lvl = state.tools[t.id] || 0;
-        if (!lvl) return;
-        if (t.type==='xpMult') mult *= (1 + t.value * lvl);
-      });
-      skillsDef.forEach(s=>{
-        if (state.skills[s.id] && s.type==='xpMult') mult *= (1 + s.value);
+    function getXpMult() {
+      let mult = state.xpMult;
+      skillsDef.forEach(s => {
+        if (state.skills[s.id] && s.type === 'xpMult') mult *= (1 + s.value);
       });
       return mult;
     }
 
-    function getCostReductionMult(){
-      let mult = 1;
-      upgradesDef.forEach(u=>{
-        const lvl = state.upgrades[u.id] || 0;
-        if (!lvl) return;
-        if (u.type==='costReduction') mult *= (1 - u.value * lvl);
-      });
-      staffDef.forEach(s=>{
-        const lvl = state.staff[s.id] || 0;
-        if (!lvl) return;
-        if (s.type==='costReduction') mult *= (1 - s.value * lvl);
-      });
-      return Math.max(0.1, mult);
-    }
-
-    function buildingIncomePerSecond(){
+    function buildingIncomePerSecond() {
       let income = 0;
-      buildingsDef.forEach(b=>{
+      buildingsDef.forEach(b => {
         const data = state.buildings[b.id];
         if (!data || !data.count) return;
-        income += data.count * b.baseIncome;
+        let per = b.baseIncome;
+        // prestige perk crewMult already applied in global multiplier
+        income += data.count * per;
       });
-      return income * getIncomeMult();
+      return income * getGlobalIncomeMult();
     }
 
-    function buildingNextCost(b){
+    function buildingNextCost(b) {
       const data = state.buildings[b.id];
       const bought = data ? data.bought || 0 : 0;
       return b.baseCost * Math.pow(b.costMult, bought);
     }
 
-    function clickGain(){ return state.clickBase * getClickMult(); }
     function xpGainPerClick(){ return state.xpBasePerClick * getXpMult(); }
+    function clickGain(){ return state.clickBase * getClickMult(); }
 
-    // -------- MONEY / XP / REPUTATION --------
+    function getCostReductionMult() {
+      let mult = 1;
+      upgradesDef.forEach(u => {
+        const lvl = state.upgrades[u.id] || 0;
+        if (!lvl) return;
+        if (u.type === 'costReduction') mult *= (1 - u.value * lvl);
+      });
+      // keep reasonable
+      return Math.max(0.1, mult);
+    }
+
+    // ---------- MONEY / XP ----------
     function addMoney(amount){
       state.money += amount;
       state.totalMoney += amount;
     }
+
     function addXp(amount){
       state.xp += amount;
-      while (state.xp >= state.xpToNext){
+      while (state.xp >= state.xpToNext) {
         state.xp -= state.xpToNext;
         state.level++;
-        state.xpToNext = Math.floor(state.xpToNext * 1.3 + 30);
+        state.xpToNext = Math.floor(state.xpToNext * 1.25 + 25);
         if (state.level % 5 === 0) state.skillPoints++;
       }
     }
-    function addRep(amount){
-      state.repScore = Math.max(0, Math.min(100, state.repScore + amount));
-    }
 
-    // -------- PRESTIGE --------
+    // ---------- PRESTIGE ----------
     function prestigeGainForReset(){
-      return Math.floor(Math.pow(state.totalMoney / 100000, 0.6));
+      const base = Math.pow(state.totalMoney / 100000, 0.6);
+      const accountantLvl = staffLevel('accountant');
+      const bonus = 1 + 0.02*accountantLvl;
+      return Math.floor(base * bonus);
     }
 
     function doPrestige(){
@@ -722,21 +770,21 @@
         skills: state.skills,
         prestigePerks: state.prestigePerks,
         skillPoints: state.skillPoints
+      },
+        licenses: state.licenses
       };
-
       state = structuredClone(defaultState);
-      buildingsDef.forEach(b=>state.buildings[b.id]={count:0,bought:0});
-      toolsDef.forEach(t=>state.tools[t.id]=0);
-      vehiclesDef.forEach(v=>state.vehicles[v.id]=0);
-      staffDef.forEach(s=>state.staff[s.id]=0);
-      upgradesDef.forEach(u=>state.upgrades[u.id]=0);
-      clickUpgradesDef.forEach(cu=>state.clickUpgrades[cu.id]=0);
+      buildingsDef.forEach(b => state.buildings[b.id] = {count:0,bought:0});
+      upgradesDef.forEach(u => state.upgrades[u.id] = 0);
+      clickUpgradesDef.forEach(cu => state.clickUpgrades[cu.id] = 0);
+      skillsDef.forEach(s => { if (typeof preserved.skills[s.id]!=='boolean') preserved.skills[s.id] = false; });
+      prestigePerksDef.forEach(p => { if (typeof preserved.prestigePerks[p.id]!=='boolean') preserved.prestigePerks[p.id] = false; });
 
       Object.assign(state, preserved);
       state.lastUpdate = Date.now();
     }
 
-    // -------- DOM --------
+    // ---------- DOM ----------
     const elMoney = document.getElementById('money');
     const elTotalMoney = document.getElementById('totalMoney');
     const elMoneyPerSec = document.getElementById('moneyPerSec');
@@ -749,22 +797,19 @@
     const elPrestigeGainPreview = document.getElementById('prestigeGainPreview');
     const elTotalClicks = document.getElementById('totalClicks');
     const elTotalUpgrades = document.getElementById('totalUpgrades');
-    const elContractsCompleted = document.getElementById('contractsCompleted');
     const elGameTime = document.getElementById('gameTime');
-    const elSkillPoints = document.getElementById('skillPoints');
-    const elSkillPointsHeader = document.getElementById('skillPointsHeader');
     const elClickGainPreview = document.getElementById('clickGainPreview');
     const elClickXpPreview = document.getElementById('clickXpPreview');
+    const elSkillPoints = document.getElementById('skillPoints');
+    const elSkillPointsHeader = document.getElementById('skillPointsHeader');
+    const elContractsCompleted = document.getElementById('contractsCompleted');
     const elComboMult = document.getElementById('comboMult');
     const elCritChance = document.getElementById('critChance');
-    const elRepScore = document.getElementById('repScore');
-    const elRepStars = document.getElementById('repStars');
     const elEventBanner = document.getElementById('eventBanner');
     const elSpecialStatus = document.getElementById('specialStatus');
     const elSpecialBar = document.getElementById('specialBar');
 
     const panelBuildings = document.getElementById('panel-buildings');
-    const panelGear = document.getElementById('panel-gear');
     const panelUpgrades = document.getElementById('panel-upgrades');
     const panelSkills = document.getElementById('panel-skills');
     const subtabButtons = document.querySelectorAll('.subtab-btn');
@@ -777,21 +822,108 @@
     const saveText = document.getElementById('saveText');
 
     const panelClickUpgrades = document.getElementById('clickUpgradeList');
-    const panelSkillList = document.getElementById('skillList');
+    const panelSkillsList = document.getElementById('skillList');
     const panelPrestigePerks = document.getElementById('prestigePerkList');
     const contractPanel = document.getElementById('contractPanel');
-    const specialButton = document.getElementById('specialButton');
-    const floatingContainer = document.getElementById('floatingContainer');
 
-    // -------- PANELS --------
-    function switchPanel(panel){
+    const specialButton = document.getElementById('specialButton');
+    
+
+    // ---------- ESTIMATOR MINI-GAME ----------
+    const miniModal = document.getElementById('miniModal');
+    const miniClose = document.getElementById('miniClose');
+    const miniSubmit = document.getElementById('miniSubmit');
+    const miniJobName = document.getElementById('miniJobName');
+    const miniRange = document.getElementById('miniRange');
+    const miniGuess = document.getElementById('miniGuess');
+    const miniGuessValue = document.getElementById('miniGuessValue');
+    const miniResult = document.getElementById('miniResult');
+
+    const miniJobs = [
+      { name:'Cabinet Install', min:3000, max:12000 },
+      { name:'Panel Upgrade', min:6000, max:18000, req:'electrical' },
+      { name:'Bathroom Rough-in', min:8000, max:24000, req:'plumbing' },
+      { name:'Ductwork Run', min:7000, max:20000, req:'hvac' },
+      { name:'Deck Build', min:12000, max:36000, req:'general' }
+    ];
+
+    function openMiniGame(){
+      if (state.specialCooldown > 0) return;
+      // pick a job you qualify for (license-wise), otherwise pick any
+      const eligible = miniJobs.filter(j=>!j.req || hasLicense(j.req));
+      const job = (eligible.length ? eligible : miniJobs)[Math.floor(Math.random() * (eligible.length ? eligible.length : miniJobs.length))];
+      state._miniJob = job;
+      state._miniTarget = job.min + Math.random()*(job.max-job.min);
+
+      if (miniJobName) miniJobName.textContent = job.name;
+      if (miniRange) miniRange.textContent = `${fmtMoney(job.min)} – ${fmtMoney(job.max)}`;
+      if (miniGuess) miniGuess.value = 50;
+      if (miniGuessValue) miniGuessValue.textContent = fmtMoney((job.min+job.max)/2);
+      if (miniResult){ miniResult.classList.add('hidden'); miniResult.textContent=''; }
+
+      if (miniModal){
+        miniModal.classList.remove('hidden');
+        miniModal.classList.add('flex');
+      }
+    }
+
+    function closeMiniGame(){
+      if (!miniModal) return;
+      miniModal.classList.add('hidden');
+      miniModal.classList.remove('flex');
+    }
+
+    if (miniClose) miniClose.addEventListener('click', closeMiniGame);
+    if (miniModal) miniModal.addEventListener('click', (e)=>{ if (e.target === miniModal) closeMiniGame(); });
+
+    if (miniGuess){
+      miniGuess.addEventListener('input', ()=>{
+        const job = state._miniJob;
+        if (!job) return;
+        const t = Number(miniGuess.value)/100;
+        const est = job.min + t*(job.max-job.min);
+        if (miniGuessValue) miniGuessValue.textContent = fmtMoney(est);
+      });
+    }
+
+    if (miniSubmit){
+      miniSubmit.addEventListener('click', ()=>{
+        const job = state._miniJob;
+        const target = state._miniTarget;
+        if (!job || !isFinite(target)) return;
+        const t = Number(miniGuess.value)/100;
+        const est = job.min + t*(job.max-job.min);
+        const err = Math.abs(est - target);
+        const span = (job.max - job.min);
+        const accuracy = clamp(1 - (err/span), 0, 1);
+
+        // Reward: sets special buff strength for 30s based on accuracy (1.2x to 2.0x)
+        const mult = 1.2 + 0.8*accuracy;
+        state.specialActive = true;
+        state.specialTimer = 30;
+        state.specialCooldown = 60;
+        state.specialMiniMult = mult; // used in multipliers
+
+        if (miniResult){
+          miniResult.classList.remove('hidden');
+          miniResult.textContent = `Actual: ${fmtMoney(target)} • Your est: ${fmtMoney(est)} • Accuracy: ${(accuracy*100).toFixed(1)}% → Boost: x${mult.toFixed(2)} for 30s`;
+        }
+        // close after short delay
+        setTimeout(closeMiniGame, 1200);
+      });
+    }
+
+const floatingContainer = document.getElementById('floatingContainer');
+
+    // ---------- PANELS ----------
+    function switchPanel(panel) {
       panelBuildings.classList.add('hidden');
-      panelGear.classList.add('hidden');
       panelUpgrades.classList.add('hidden');
       panelSkills.classList.add('hidden');
       if (panel==='buildings') panelBuildings.classList.remove('hidden');
-      else if (panel==='gear') panelGear.classList.remove('hidden');
+      
       else if (panel==='upgrades') panelUpgrades.classList.remove('hidden');
+      else if (panel==='licenses') { if (panelLicenses) panelLicenses.classList.remove('hidden'); }
       else panelSkills.classList.remove('hidden');
     }
 
@@ -807,13 +939,14 @@
       });
     });
 
+    // Buildings panel
     function renderBuildingsPanel(){
       panelBuildings.innerHTML = '';
       buildingsDef.forEach(b=>{
         const data = state.buildings[b.id];
         const card = document.createElement('div');
         card.className='bg-slate-900 rounded-xl p-3 flex gap-2 items-center';
-        card.innerHTML=`
+        card.innerHTML = `
           <div class="w-9 h-9 rounded-lg bg-slate-800 flex items-center justify-center text-lg">${b.emoji}</div>
           <div class="flex-1 min-w-0">
             <div class="flex items-center justify-between gap-2">
@@ -833,202 +966,14 @@
         panelBuildings.appendChild(card);
       });
     }
-    panelBuildings.addEventListener('click',e=>{
+
+    panelBuildings.addEventListener('click', e=>{
       const btn=e.target.closest('button[data-buy]');
       if (!btn) return;
       buyBuilding(btn.dataset.buy);
     });
 
-    function renderGearPanel(){
-      panelGear.innerHTML = '';
-
-      const toolsWrap = document.createElement('div');
-      toolsWrap.className='bg-slate-900 rounded-xl p-3';
-      toolsWrap.innerHTML=`<div class="text-xs font-semibold mb-1 flex items-center gap-1.5"><span>🧰</span> Tools</div>`;
-      toolsDef.forEach(t=>{
-        const lvl = state.tools[t.id] || 0;
-        const cost = t.baseCost * Math.pow(2,lvl);
-        const row=document.createElement('div');
-        row.className='flex items-start gap-2 mb-2';
-        row.innerHTML=`
-          <div class="w-7 h-7 rounded-lg bg-slate-800 flex items-center justify-center text-base">${t.emoji}</div>
-          <div class="flex-1">
-            <div class="flex items-center justify-between gap-2">
-              <span class="font-semibold text-[11px]">${t.name}</span>
-              <span class="text-[10px] text-slate-400">Lv. <span data-tool-lvl="${t.id}">${lvl}</span></span>
-            </div>
-            <div class="text-[10px] text-slate-400">${t.desc}</div>
-            <button data-tool-buy="${t.id}"
-              class="mt-1 px-2 py-0.5 rounded-full text-[10px] border border-slate-700 bg-slate-950 hover:bg-slate-800">
-              Buy/Upgrade for <span data-tool-cost="${t.id}">${fmtMoney(cost)}</span>
-            </button>
-          </div>
-        `;
-        toolsWrap.appendChild(row);
-      });
-      panelGear.appendChild(toolsWrap);
-
-      const vehWrap = document.createElement('div');
-      vehWrap.className='bg-slate-900 rounded-xl p-3 mt-2';
-      vehWrap.innerHTML=`<div class="text-xs font-semibold mb-1 flex items-center gap-1.5"><span>🚚</span> Vehicles</div>`;
-      vehiclesDef.forEach(v=>{
-        const lvl = state.vehicles[v.id] || 0;
-        const cost = v.baseCost * Math.pow(2,lvl);
-        const row=document.createElement('div');
-        row.className='flex items-start gap-2 mb-2';
-        row.innerHTML=`
-          <div class="w-7 h-7 rounded-lg bg-slate-800 flex items-center justify-center text-base">${v.emoji}</div>
-          <div class="flex-1">
-            <div class="flex items-center justify-between gap-2">
-              <span class="font-semibold text-[11px]">${v.name}</span>
-              <span class="text-[10px] text-slate-400">Lv. <span data-veh-lvl="${v.id}">${lvl}</span></span>
-            </div>
-            <div class="text-[10px] text-slate-400">${v.desc}</div>
-            <button data-veh-buy="${v.id}"
-              class="mt-1 px-2 py-0.5 rounded-full text-[10px] border border-slate-700 bg-slate-950 hover:bg-slate-800">
-              Buy/Upgrade for <span data-veh-cost="${v.id}">${fmtMoney(cost)}</span>
-            </button>
-          </div>
-        `;
-        vehWrap.appendChild(row);
-      });
-      panelGear.appendChild(vehWrap);
-    }
-    panelGear.addEventListener('click',e=>{
-      const toolBtn=e.target.closest('button[data-tool-buy]');
-      if (toolBtn) return buyTool(toolBtn.dataset.toolBuy);
-      const vehBtn=e.target.closest('button[data-veh-buy]');
-      if (vehBtn) return buyVehicle(vehBtn.dataset.vehBuy);
-    });
-
-    function renderUpgradesPanel(){
-      panelUpgrades.innerHTML='';
-      const upWrap=document.createElement('div');
-      upWrap.className='bg-slate-900 rounded-xl p-3 mb-2';
-      upWrap.innerHTML=`<div class="text-xs font-semibold mb-1 flex items-center gap-1.5"><span>📈</span> Company Upgrades</div>`;
-      upgradesDef.forEach(u=>{
-        const lvl = state.upgrades[u.id] || 0;
-        const cost = u.baseCost * Math.pow(1.8,lvl);
-        const row=document.createElement('div');
-        row.className='flex items-start gap-2 mb-2';
-        const lvlText = u.maxLevel ? `Lv. ${lvl} / ${u.maxLevel}` : `Lv. ${lvl}`;
-        row.innerHTML=`
-          <div class="w-7 h-7 rounded-lg bg-slate-800 flex items-center justify-center text-base">${u.emoji}</div>
-          <div class="flex-1">
-            <div class="flex items-center justify-between gap-2">
-              <span class="font-semibold text-[11px]">${u.name}</span>
-              <span class="text-[10px] text-slate-400">${lvlText}</span>
-            </div>
-            <div class="text-[10px] text-slate-400">${u.desc}</div>
-            <button data-up-buy="${u.id}"
-              class="mt-1 px-2 py-0.5 rounded-full text-[10px] border border-slate-700 bg-slate-950 hover:bg-slate-800">
-              Buy for <span data-up-cost="${u.id}">${fmtMoney(cost)}</span>
-            </button>
-          </div>
-        `;
-        upWrap.appendChild(row);
-      });
-      panelUpgrades.appendChild(upWrap);
-
-      const staffWrap=document.createElement('div');
-      staffWrap.className='bg-slate-900 rounded-xl p-3';
-      staffWrap.innerHTML=`<div class="text-xs font-semibold mb-1 flex items-center gap-1.5"><span>🏢</span> Office Staff</div>`;
-      staffDef.forEach(s=>{
-        const lvl = state.staff[s.id] || 0;
-        const cost = s.baseCost * Math.pow(2,lvl);
-        const row=document.createElement('div');
-        row.className='flex items-start gap-2 mb-2';
-        row.innerHTML=`
-          <div class="w-7 h-7 rounded-lg bg-slate-800 flex items-center justify-center text-base">${s.emoji}</div>
-          <div class="flex-1">
-            <div class="flex items-center justify-between gap-2">
-              <span class="font-semibold text-[11px]">${s.name}</span>
-              <span class="text-[10px] text-slate-400">Lv. <span data-staff-lvl="${s.id}">${lvl}</span></span>
-            </div>
-            <div class="text-[10px] text-slate-400">${s.desc}</div>
-            <button data-staff-buy="${s.id}"
-              class="mt-1 px-2 py-0.5 rounded-full text-[10px] border border-slate-700 bg-slate-950 hover:bg-slate-800">
-              Hire / Promote for <span data-staff-cost="${s.id}">${fmtMoney(cost)}</span>
-            </button>
-          </div>
-        `;
-        staffWrap.appendChild(row);
-      });
-      panelUpgrades.appendChild(staffWrap);
-    }
-    panelUpgrades.addEventListener('click',e=>{
-      const ubtn=e.target.closest('button[data-up-buy]');
-      if (ubtn) return buyUpgrade(ubtn.dataset.upBuy);
-      const sbtn=e.target.closest('button[data-staff-buy]');
-      if (sbtn) return buyStaff(sbtn.dataset.staffBuy);
-    });
-
-    function renderSkillsPanel(){
-      panelSkillList.innerHTML='';
-      skillsDef.forEach(s=>{
-        const taken = state.skills[s.id];
-        const row=document.createElement('div');
-        row.className='bg-slate-900 rounded-xl p-2.5 flex items-start gap-2';
-        row.innerHTML=`
-          <div class="w-7 h-7 rounded-lg bg-slate-800 flex items-center justify-center text-base">${s.emoji}</div>
-          <div class="flex-1">
-            <div class="flex items-center justify-between gap-2">
-              <span class="font-semibold text-[11px]">${s.name}</span>
-              <span class="text-[10px] text-slate-400">${taken?'Taken':'Available'}</span>
-            </div>
-            <div class="text-[10px] text-slate-400 mb-1">${s.desc}</div>
-            <button data-skill="${s.id}"
-              class="px-2 py-0.5 rounded-full text-[10px] border border-slate-700 ${taken?'opacity-40 cursor-not-allowed':'bg-slate-950 hover:bg-slate-800'}">
-              ${taken?'Purchased':'Spend 1 skill point'}
-            </button>
-          </div>
-        `;
-        panelSkillList.appendChild(row);
-      });
-    }
-    panelSkillList.addEventListener('click',e=>{
-      const btn=e.target.closest('button[data-skill]');
-      if (!btn) return;
-      buySkill(btn.dataset.skill);
-    });
-
-    function renderPrestigePerks(){
-      panelPrestigePerks.innerHTML='';
-      prestigePerksDef.forEach(p=>{
-        const taken = state.prestigePerks[p.id];
-        const canTake = state.prestige >= p.requiredPrestige && !taken;
-        const row=document.createElement('div');
-        row.className='bg-slate-900 rounded-xl p-2.5 flex items-start gap-2';
-        row.innerHTML=`
-          <div class="w-7 h-7 rounded-lg bg-slate-800 flex items-center justify-center text-base">${p.emoji}</div>
-          <div class="flex-1">
-            <div class="flex items-center justify-between gap-2">
-              <span class="font-semibold text-[11px]">${p.name}</span>
-              <span class="text-[10px] text-slate-400">
-                ${taken?'Active':'Req prestige '+p.requiredPrestige}
-              </span>
-            </div>
-            <div class="text-[10px] text-slate-400 mb-1">${p.desc}</div>
-            <button data-pp="${p.id}"
-              class="px-2 py-0.5 rounded-full text-[10px] border border-slate-700 ${!canTake?'opacity-40 cursor-not-allowed':'bg-slate-950 hover:bg-slate-800'}">
-              ${taken?'Unlocked':'Unlock'}
-            </button>
-          </div>
-        `;
-        panelPrestigePerks.appendChild(row);
-      });
-    }
-    panelPrestigePerks.addEventListener('click',e=>{
-      const btn=e.target.closest('button[data-pp]');
-      if (!btn) return;
-      const id=btn.dataset.pp;
-      const perk=prestigePerksDef.find(p=>p.id===id);
-      if (!perk) return;
-      if (state.prestige < perk.requiredPrestige) return;
-      if (state.prestigePerks[id]) return;
-      state.prestigePerks[id]=true;
-    });
-
+    // Click upgrades panel
     function renderClickUpgrades(){
       panelClickUpgrades.innerHTML='';
       clickUpgradesDef.forEach(cu=>{
@@ -1053,18 +998,199 @@
         panelClickUpgrades.appendChild(div);
       });
     }
-    panelClickUpgrades.addEventListener('click',e=>{
+
+    panelClickUpgrades.addEventListener('click', e=>{
       const btn=e.target.closest('button[data-cubuy]');
       if (!btn) return;
       buyClickUpgrade(btn.dataset.cubuy);
     });
 
+    // Upgrades panel
+    function renderUpgradesPanel(){
+      panelUpgrades.innerHTML='';
+      upgradesDef.forEach(u=>{
+        const lvl = state.upgrades[u.id] || 0;
+        const cost = u.baseCost * Math.pow(1.8,lvl);
+        const div=document.createElement('div');
+        div.className='bg-slate-900 rounded-xl p-3 flex gap-2 items-start';
+        const lvlText = u.maxLevel ? `Lv. ${lvl} / ${u.maxLevel}` : `Lv. ${lvl}`;
+        div.innerHTML=`
+          <div class="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center text-lg">${u.emoji}</div>
+          <div class="flex-1">
+            <div class="flex items-center justify-between gap-2">
+              <div class="font-semibold text-xs">${u.name}</div>
+              <div class="text-[10px] text-slate-400">${lvlText}</div>
+            </div>
+            <div class="text-[10px] text-slate-400 mb-1">${u.desc}</div>
+            <button data-upbuy="${u.id}"
+              class="px-2.5 py-1 rounded-full text-[10px] border border-slate-700 bg-slate-950 hover:bg-slate-800">
+              Buy for <span data-upcost="${u.id}">${fmtMoney(cost)}</span>
+            </button>
+          </div>
+        `;
+        panelUpgrades.appendChild(div);
+      });
+    }
+
+    panelUpgrades.addEventListener('click', e=>{
+      const btn=e.target.closest('button[data-upbuy]');
+      if (!btn) return;
+      buyUpgrade(btn.dataset.upbuy);
+    });
+
+    // Skills panel
+    function renderSkillsPanel(){
+      panelSkillsList.innerHTML='';
+      skillsDef.forEach(s=>{
+        const taken = state.skills[s.id];
+        const div=document.createElement('div');
+        div.className='bg-slate-900 rounded-xl p-2.5 flex items-start gap-2';
+        div.innerHTML=`
+          <div class="w-7 h-7 rounded-lg bg-slate-800 flex items-center justify-center text-base">${s.emoji}</div>
+          <div class="flex-1">
+            <div class="flex items-center justify-between gap-2">
+              <div class="font-semibold text-[11px]">${s.name}</div>
+              <div class="text-[10px] text-slate-400">${taken?'Taken':'Available'}</div>
+            </div>
+            <div class="text-[10px] text-slate-400 mb-1">${s.desc}</div>
+            <button data-skill="${s.id}"
+              class="px-2 py-0.5 rounded-full text-[10px] border border-slate-700 ${taken?'opacity-40 cursor-not-allowed':'bg-slate-950 hover:bg-slate-800'}">
+              ${taken?'Purchased':'Spend 1 skill point'}
+            </button>
+          </div>
+        `;
+        panelSkillsList.appendChild(div);
+      });
+    }
+
+
+    // ---------- LICENSES UI ----------
+    const panelLicenses = document.getElementById('panel-licenses');
+
+    function licenseCost(lic){
+      // Scales gently with your lifetime earnings to keep it balanced across runs
+      const scale = 1 + Math.min(5, Math.pow(Math.max(0, state.totalMoney) / 200000, 0.35));
+      return lic.baseCost * scale;
+    }
+    function hasLicense(id){ return !!(state.licenses && state.licenses[id]); }
+
+    
+    function hasOfficeLevel(n){ return (typeof state.officeLevel==='number') ? state.officeLevel >= n : false; }
+function renderLicensesPanel(){
+      if (!panelLicenses) return;
+      panelLicenses.innerHTML = '';
+      const wrap = document.createElement('div');
+      wrap.className = 'bg-slate-900 rounded-xl p-3';
+      wrap.innerHTML = `
+        <div class="text-xs font-semibold mb-1 flex items-center gap-1.5"><span>📜</span> Licenses & Certifications</div>
+        <p class="text-[10px] text-slate-400 mb-2">
+          Licenses unlock advanced contracts and reduce inspection fines. They are permanent across prestige.
+        </p>
+      `;
+      licensesDef.forEach(l=>{
+        const owned = hasLicense(l.id);
+        const cost = licenseCost(l);
+        const canBuy = !owned && state.level >= l.reqLevel && state.money >= cost;
+
+        const row = document.createElement('div');
+        row.className = 'flex items-start gap-2 mb-2';
+        row.innerHTML = `
+          <div class="w-7 h-7 rounded-lg bg-slate-800 flex items-center justify-center text-base">${l.emoji}</div>
+          <div class="flex-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-[11px]">${l.name}</span>
+              <span class="text-[10px] text-slate-400">${owned ? 'Owned ✅' : ('Req lvl ' + l.reqLevel)}</span>
+            </div>
+            <div class="text-[10px] text-slate-400">${l.desc}</div>
+            <button data-lic-buy="${l.id}"
+              class="mt-1 px-2 py-0.5 rounded-full text-[10px] border border-slate-700 ${owned ? 'opacity-40 cursor-not-allowed' : 'bg-slate-950 hover:bg-slate-800'}">
+              ${owned ? 'Purchased' : ('Buy for ' + fmtMoney(cost))}
+            </button>
+          </div>
+        `;
+        wrap.appendChild(row);
+      });
+      panelLicenses.appendChild(wrap);
+    }
+
+    function buyLicense(id){
+      const lic = licensesDef.find(x=>x.id===id);
+      if (!lic) return;
+      if (hasLicense(id)) return;
+      if (state.level < lic.reqLevel) return;
+      const cost = licenseCost(lic);
+      if (state.money < cost) return;
+      state.money -= cost;
+      state.licenses[id] = true;
+      state.totalUpgrades++;
+      // small XP bonus for certification
+      addXp(lic.reqLevel * 5);
+      renderContractPanel();
+      renderLicensesPanel();
+    }
+
+    if (panelLicenses){
+      panelLicenses.addEventListener('click', (e)=>{
+        const btn = e.target.closest('button[data-lic-buy]');
+        if (!btn) return;
+        buyLicense(btn.dataset.licBuy);
+      });
+    }
+
+
+    panelSkillsList.addEventListener('click', e=>{
+      const btn=e.target.closest('button[data-skill]');
+      if (!btn) return;
+      buySkill(btn.dataset.skill);
+    });
+
+    // Prestige perks
+    function renderPrestigePerks(){
+      panelPrestigePerks.innerHTML='';
+      prestigePerksDef.forEach(p=>{
+        const taken = state.prestigePerks[p.id];
+        const canTake = state.prestige >= p.requiredPrestige && !taken;
+        const div=document.createElement('div');
+        div.className='bg-slate-900 rounded-xl p-2.5 flex items-start gap-2';
+        div.innerHTML=`
+          <div class="w-7 h-7 rounded-lg bg-slate-800 flex items-center justify-center text-base">${p.emoji}</div>
+          <div class="flex-1">
+            <div class="flex items-center justify-between gap-2">
+              <div class="font-semibold text-[11px]">${p.name}</div>
+              <div class="text-[10px] text-slate-400">
+                ${taken?'Active':'Req. prestige '+p.requiredPrestige}
+              </div>
+            </div>
+            <div class="text-[10px] text-slate-400 mb-1">${p.desc}</div>
+            <button data-pp="${p.id}"
+              class="px-2 py-0.5 rounded-full text-[10px] border border-slate-700 ${!canTake?'opacity-40 cursor-not-allowed':'bg-slate-950 hover:bg-slate-800'}">
+              ${taken?'Unlocked':'Unlock (free)'}
+            </button>
+          </div>
+        `;
+        panelPrestigePerks.appendChild(div);
+      });
+    }
+
+    panelPrestigePerks.addEventListener('click', e=>{
+      const btn=e.target.closest('button[data-pp]');
+      if (!btn) return;
+      const id=btn.dataset.pp;
+      const perk=prestigePerksDef.find(p=>p.id===id);
+      if (!perk) return;
+      if (state.prestige < perk.requiredPrestige) return;
+      if (state.prestigePerks[id]) return;
+      state.prestigePerks[id]=true;
+    });
+
+    // Contracts
     function renderContractPanel(){
       contractPanel.innerHTML='';
+      // active contract card
       const activeId = state.currentContractId;
-      if (activeId){
+      if (activeId) {
         const c = contractsDef.find(x=>x.id===activeId);
-        if (c){
+        if (c) {
           const progress = 1 - (state.currentContractTimeLeft / state.currentContractDuration);
           const pct = Math.max(0,Math.min(1,progress))*100;
           const card=document.createElement('div');
@@ -1086,7 +1212,7 @@
               <div class="h-full bg-cash-400 transition-all" style="width:${pct}%;"></div>
             </div>
             <div class="flex items-center justify-between text-[10px] text-slate-400">
-              <span>Reward: ${fmtMoney(c.rewardMoney)} • +${fmt(c.rewardXp,0)} XP • +${c.repGain} rep</span>
+              <span>Reward: ${fmtMoney(c.rewardMoney)} • +${fmt(c.rewardXp,0)} XP</span>
               <span>Progress: ${pct.toFixed(1)}%</span>
             </div>
           `;
@@ -1099,12 +1225,25 @@
         contractPanel.appendChild(p);
       }
 
+      // list of available contracts
       const list=document.createElement('div');
       list.className='grid sm:grid-cols-2 gap-2';
       contractsDef.forEach(c=>{
         if (state.level < c.unlockLevel) return;
         const div=document.createElement('div');
         const canStart = !state.currentContractId;
+        const req = c.requiredLicenses || [];
+        const missing = req.filter(r=>!hasLicense(r));
+        const locked = missing.length>0;
+        const lockText = locked ? ('Requires: ' + missing.map(x=>licensesDef.find(l=>l.id===x)?.name || x).join(', ')) : '';
+        const officeReq = c.requiredOfficeLevel || 0;
+        const officeLocked = officeReq > 0 && !hasOfficeLevel(officeReq);
+        const officeText = officeLocked ? ('Office level ' + officeReq + '+ required') : '';
+        const suppliers = c.preferredSuppliers || [];
+        const missingSup = suppliers.filter(s=>!hasSupplier(s));
+        const supHint = (suppliers.length && missingSup.length) ? ('Tip: suppliers help (' + missingSup.join(', ') + ')') : '';
+
+
         div.className='bg-slate-950 rounded-xl p-2 flex flex-col gap-1';
         div.innerHTML=`
           <div class="flex items-center gap-2">
@@ -1119,27 +1258,39 @@
             <span>Pay: ${fmtMoney(c.rewardMoney)}</span>
           </div>
           <button data-contract="${c.id}"
-            class="mt-1 px-2 py-0.5 rounded-full border border-slate-700 text-[10px] ${canStart?'bg-slate-950 hover:bg-slate-800':'opacity-40 cursor-not-allowed'}">
-            ${canStart?'Start contract':'Busy'}
+            class="mt-1 px-2 py-0.5 rounded-full border border-slate-700 text-[10px] ${canStart?((locked||officeLocked)?'opacity-40 cursor-not-allowed':'bg-slate-950 hover:bg-slate-800'):'opacity-40 cursor-not-allowed'}">
+            ${canStart?((locked||officeLocked)?'Locked 🔒':'Start contract'):'Busy'}
           </button>
         `;
         list.appendChild(div);
       });
       contractPanel.appendChild(list);
     }
-    contractPanel.addEventListener('click',e=>{
+
+    contractPanel.addEventListener('click', e=>{
       const btn=e.target.closest('button[data-contract]');
       if (!btn) return;
       if (state.currentContractId) return;
       const id=btn.dataset.contract;
       const c=contractsDef.find(x=>x.id===id);
       if (!c) return;
-      state.currentContractId=id;
-      state.currentContractDuration=c.duration;
-      state.currentContractTimeLeft=c.duration;
+      const req = c.requiredLicenses || [];
+      const missing = req.filter(r=>!hasLicense(r));
+      if (missing.length){
+        alert('Locked contract. Missing license(s): ' + missing.map(x=>licensesDef.find(l=>l.id===x)?.name || x).join(', '));
+        return;
+      }
+      const officeReq = c.requiredOfficeLevel || 0;
+      if (officeReq > 0 && !hasOfficeLevel(officeReq)){
+        alert('Locked contract. Office level ' + officeReq + '+ required.');
+        return;
+      } // Office level requirement
+      state.currentContractId = id;
+      state.currentContractDuration = c.duration;
+      state.currentContractTimeLeft = c.duration;
     });
 
-    // -------- PURCHASES --------
+    // ---------- PURCHASES ----------
     function buyBuilding(id){
       const b=buildingsDef.find(x=>x.id===id);
       if (!b) return;
@@ -1148,42 +1299,9 @@
       const cost = baseCost * getCostReductionMult();
       if (state.money < cost) return;
       state.money -= cost;
-      const data=state.buildings[id];
+      const data = state.buildings[id];
       data.count++;
       data.bought++;
-    }
-
-    function buyTool(id){
-      const t=toolsDef.find(x=>x.id===id);
-      if (!t) return;
-      const lvl = state.tools[id] || 0;
-      const cost=t.baseCost*Math.pow(2,lvl);
-      if (state.money < cost) return;
-      state.money -= cost;
-      state.tools[id] = lvl+1;
-      state.totalUpgrades++;
-    }
-
-    function buyVehicle(id){
-      const v=vehiclesDef.find(x=>x.id===id);
-      if (!v) return;
-      const lvl = state.vehicles[id] || 0;
-      const cost=v.baseCost*Math.pow(2,lvl);
-      if (state.money < cost) return;
-      state.money -= cost;
-      state.vehicles[id] = lvl+1;
-      state.totalUpgrades++;
-    }
-
-    function buyStaff(id){
-      const s=staffDef.find(x=>x.id===id);
-      if (!s) return;
-      const lvl = state.staff[id] || 0;
-      const cost=s.baseCost*Math.pow(2,lvl);
-      if (state.money < cost) return;
-      state.money -= cost;
-      state.staff[id] = lvl+1;
-      state.totalUpgrades++;
     }
 
     function buyUpgrade(id){
@@ -1191,21 +1309,21 @@
       if (!u) return;
       const lvl = state.upgrades[id] || 0;
       if (u.maxLevel && lvl>=u.maxLevel) return;
-      const cost=u.baseCost*Math.pow(1.8,lvl);
+      const cost = u.baseCost * Math.pow(1.8,lvl);
       if (state.money < cost) return;
       state.money -= cost;
-      state.upgrades[id]=lvl+1;
+      state.upgrades[id] = lvl+1;
       state.totalUpgrades++;
     }
 
     function buyClickUpgrade(id){
       const cu=clickUpgradesDef.find(x=>x.id===id);
       if (!cu) return;
-      const lvl=state.clickUpgrades[id]||0;
-      const cost=cu.baseCost*Math.pow(2,lvl);
+      const lvl = state.clickUpgrades[id] || 0;
+      const cost = cu.baseCost * Math.pow(2,lvl);
       if (state.money < cost) return;
       state.money -= cost;
-      state.clickUpgrades[id]=lvl+1;
+      state.clickUpgrades[id] = lvl+1;
       state.totalUpgrades++;
     }
 
@@ -1218,7 +1336,7 @@
       state.skills[id]=true;
     }
 
-    // -------- CLICK / FLOATING TEXT --------
+    // ---------- WORK CLICK ----------
     function spawnFloating(text,colorClass,x,y){
       const el=document.createElement('div');
       el.textContent=text;
@@ -1242,18 +1360,19 @@
       requestAnimationFrame(anim);
     }
 
-    function handleWorkClick(e){
-      const rect=workButton.getBoundingClientRect();
+    function handleWorkClick(ev){
+      const rect = workButton.getBoundingClientRect();
       const cx = rect.left + rect.width/2;
       const cy = rect.top + rect.height/2;
 
+      // combo
       state.comboCount++;
-      state.comboTimer=2;
+      state.comboTimer = 2;
 
-      const baseGain=clickGain();
-      const baseXp=xpGainPerClick();
+      const baseGain = clickGain();
+      const baseXp = xpGainPerClick();
 
-      // crit chance: 10% base + 1% per level (max 40%)
+      // crit chance base 10%, +1% per level over 1
       const critChance = Math.min(0.4,0.1 + (state.level-1)*0.01);
       let gain=baseGain, xp=baseXp;
       let isCrit=false;
@@ -1267,31 +1386,24 @@
       addXp(xp);
       state.totalClicks++;
 
-      spawnFloating('+'+fmt(gain,2), isCrit?'text-prestige-400':'text-cash-400', cx+(Math.random()*40-20), cy);
-      spawnFloating('+'+fmt(xp,1)+' XP', 'text-xp-400', cx+(Math.random()*40-20), cy-10);
+      spawnFloating('+'+fmt(gain,2), isCrit?'text-prestige-400':'text-cash-400', cx+ (Math.random()*40-20), cy);
+      spawnFloating('+'+fmt(xp,1)+' XP', 'text-xp-400', cx+ (Math.random()*40-20), cy-10);
       if (isCrit) spawnFloating('CRIT!', 'text-prestige-400', cx, cy-20);
     }
 
-    workButton.addEventListener('click',handleWorkClick);
-    workButton.addEventListener('touchstart',e=>{
+    workButton.addEventListener('click', handleWorkClick);
+    workButton.addEventListener('touchstart', e=>{
       e.preventDefault();
       handleWorkClick(e);
-    },{passive:false});
+    }, {passive:false});
 
-    // Special buff
-    specialButton.addEventListener('click',()=>{
-      if (state.specialActive) return;
-      if (state.specialCooldown>0) return;
-      state.specialActive=true;
-      state.specialTimer=30;
-      state.specialCooldown=60;
-    });
-
-    // Prestige / Reset
+    // Special tool buff
+    specialButton.addEventListener('click',()=>{ openMiniGame(); });
+// Prestige & reset
     prestigeButton.addEventListener('click',()=>{
       const gain=prestigeGainForReset();
       if (gain<=0) return;
-      if (!confirm(`Prestige and start a new company?\n\nYou will gain ${gain} reputation.\nCash, crews, tools, vehicles, staff & upgrades reset.\nSkills and prestige perks stay.`)) return;
+      if (!confirm(`Prestige and start a new company?\n\nYou will gain ${gain} reputation.\nAll cash, crews, upgrades & contracts reset.\nSkills and prestige perks remain.`)) return;
       doPrestige();
       renderAllStatic();
       updateUI();
@@ -1301,11 +1413,8 @@
     hardResetButton.addEventListener('click',()=>{
       if (!confirm('Wipe ALL save data and start completely over?')) return;
       localStorage.removeItem(SAVE_KEY);
-      state=structuredClone(defaultState);
+      state = structuredClone(defaultState);
       buildingsDef.forEach(b=>state.buildings[b.id]={count:0,bought:0});
-      toolsDef.forEach(t=>state.tools[t.id]=0);
-      vehiclesDef.forEach(v=>state.vehicles[v.id]=0);
-      staffDef.forEach(s=>state.staff[s.id]=0);
       upgradesDef.forEach(u=>state.upgrades[u.id]=0);
       clickUpgradesDef.forEach(cu=>state.clickUpgrades[cu.id]=0);
       skillsDef.forEach(s=>state.skills[s.id]=false);
@@ -1318,15 +1427,16 @@
 
     // Export / Import
     exportBtn.addEventListener('click',()=>{
-      try{
+      try {
         const str = JSON.stringify(state);
         saveText.value = btoa(unescape(encodeURIComponent(str)));
-      }catch(e){
+      } catch(e){
         alert('Export failed.');
       }
     });
+
     importBtn.addEventListener('click',()=>{
-      try{
+      try {
         const raw = saveText.value.trim();
         if (!raw) return;
         const str = decodeURIComponent(escape(atob(raw)));
@@ -1336,33 +1446,196 @@
         renderAllStatic();
         updateUI();
         alert('Save loaded.');
-      }catch(e){
-        alert('Import failed. Check the code.');
+      } catch(e){
+        console.error(e);
+        alert('Import failed. Make sure the code is correct.');
       }
     });
 
-    // -------- EVENTS --------
+    
+
+    // ---------- OFFICE / STAFF UI ----------
+    const elOfficeName = document.getElementById('officeName');
+    const elOfficeBonus = document.getElementById('officeBonus');
+    const elStaffSlotsUsed = document.getElementById('staffSlotsUsed');
+    const elStaffSlotsMax = document.getElementById('staffSlotsMax');
+    const officeUpgradeBtn = document.getElementById('officeUpgradeBtn');
+    const staffRoleList = document.getElementById('staffRoleList');
+
+    function renderStaffRoles(){
+      if (!staffRoleList) return;
+      staffRoleList.innerHTML = '';
+      const used = staffSlotsUsed();
+      const max = staffSlotsMax();
+
+      staffRolesDef.forEach(r=>{
+        const lvl = staffLevel(r.id);
+        const cost = r.baseCost * Math.pow(1.75, lvl);
+        const hired = lvl > 0;
+        const slotBlocked = (!hired && used >= max); // need a free slot to hire
+        const atMax = r.maxLevel && lvl >= r.maxLevel;
+        const disabled = atMax || slotBlocked || state.money < cost;
+
+        const row = document.createElement('div');
+        row.className = 'flex items-start gap-2';
+        row.innerHTML = `
+          <div class="w-7 h-7 rounded-lg bg-slate-800 flex items-center justify-center text-base">${r.emoji}</div>
+          <div class="flex-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-[11px]">${r.name}</span>
+              <span class="text-[10px] text-slate-400">${hired ? ('Lv. ' + lvl + (r.maxLevel?(' / '+r.maxLevel):'')) : 'Not hired'}</span>
+            </div>
+            <div class="text-[10px] text-slate-400">${r.desc}</div>
+            <div class="flex items-center gap-2 mt-1">
+              <button data-staffrole="${r.id}"
+                class="px-2 py-0.5 rounded-full text-[10px] border border-slate-700 ${disabled?'opacity-40 cursor-not-allowed':'bg-slate-950 hover:bg-slate-800'}">
+                ${atMax ? 'Maxed' : (hired ? ('Upgrade for ' + fmtMoney(cost)) : (slotBlocked ? 'No staff slot' : ('Hire for ' + fmtMoney(cost))))}
+              </button>
+            </div>
+          </div>
+        `;
+        staffRoleList.appendChild(row);
+      });
+    }
+
+    function buyStaffRole(id){
+      const r = staffRolesDef.find(x=>x.id===id);
+      if (!r) return;
+      const lvl = staffLevel(id);
+      const hired = lvl > 0;
+      if (!hired && staffSlotsUsed() >= staffSlotsMax()) return;
+      if (r.maxLevel && lvl >= r.maxLevel) return;
+      const cost = r.baseCost * Math.pow(1.75, lvl);
+      if (state.money < cost) return;
+      state.money -= cost;
+      if (!state.staff) state.staff = {};
+      state.staff[id] = lvl + 1;
+      state.totalUpgrades++;
+      renderStaffRoles();
+          renderSuppliers();
+}
+
+    if (staffRoleList){
+      staffRoleList.addEventListener('click', (e)=>{
+        const btn = e.target.closest('button[data-staffrole]');
+        if (!btn) return;
+        buyStaffRole(btn.dataset.staffrole);
+      });
+    }
+
+    function upgradeOffice(){
+      const next = officeDef.find(o=>o.level===state.officeLevel+1);
+      if (!next) return;
+      const cost = officeUpgradeCost();
+      if (state.money < cost) return;
+      state.money -= cost;
+      state.officeLevel += 1;
+      renderStaffRoles();
+    }
+    if (officeUpgradeBtn){
+      officeUpgradeBtn.addEventListener('click', upgradeOffice);
+    }
+
+
+
+    // ---------- SUPPLIER UI ----------
+    const supplierList = document.getElementById('supplierList');
+
+    function renderSuppliers(){
+      if (!supplierList) return;
+      supplierList.innerHTML = '';
+      suppliersDef.forEach(s=>{
+        const owned = hasSupplier(s.id);
+        const cost = supplierCost(s);
+        const disabled = owned || state.money < cost;
+
+        const row = document.createElement('div');
+        row.className = 'flex items-start gap-2';
+        row.innerHTML = `
+          <div class="w-7 h-7 rounded-lg bg-slate-800 flex items-center justify-center text-base">${s.emoji}</div>
+          <div class="flex-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-[11px]">${s.name}</span>
+              <span class="text-[10px] text-slate-400">${owned ? 'Signed ✅' : ('Cost ' + fmtMoney(cost))}</span>
+            </div>
+            <div class="text-[10px] text-slate-400">${s.desc}</div>
+            <button data-supplier="${s.id}"
+              class="mt-1 px-2 py-0.5 rounded-full text-[10px] border border-slate-700 ${disabled?'opacity-40 cursor-not-allowed':'bg-slate-950 hover:bg-slate-800'}">
+              ${owned ? 'Active' : ('Sign for ' + fmtMoney(cost))}
+            </button>
+          </div>
+        `;
+        supplierList.appendChild(row);
+      });
+    }
+
+    function buySupplier(id){
+      const s = suppliersDef.find(x=>x.id===id);
+      if (!s) return;
+      if (hasSupplier(id)) return;
+      const cost = supplierCost(s);
+      if (state.money < cost) return;
+      state.money -= cost;
+      if (!state.suppliers) state.suppliers = { lumber:false, concrete:false, steel:false, electrical:false };
+      state.suppliers[id] = true;
+      state.totalUpgrades++;
+      renderSuppliers();
+    }
+
+    if (supplierList){
+      supplierList.addEventListener('click', (e)=>{
+        const btn = e.target.closest('button[data-supplier]');
+        if (!btn) return;
+        buySupplier(btn.dataset.supplier);
+      });
+    }
+
+// ---------- EVENTS ----------
     function triggerRandomEvent(){
-      const roll=Math.random();
-      let name='', mult=1, type='', repDelta=0;
-      if (roll < 0.35){
+      const roll = Math.random();
+      let name='', mult=1, type='';
+      if (roll < 0.4) {
         name='Overtime Weekend (+50% income)';
-        mult=1.5; type='positive'; repDelta=2;
-      } else if (roll < 0.6){
+        mult=1.5; type='positive';
+      } else if (roll < 0.7) {
         name='Rain Delay (-30% income)';
-        mult=0.7; type='negative'; repDelta=-2;
-      } else if (roll < 0.8){
-        name='Inspector Visit (-15% income, small XP bonus)';
-        mult=0.85; type='mixed'; repDelta=1;
+        mult=0.7; type='negative';
       } else {
-        name='Customer Complaint (-25% income, -rep)';
-        mult=0.75; type='negative'; repDelta=-4;
+        name='Inspector Visit (-15% income, small XP boost)';
+        mult=0.85; type='mixed';
+        // License-aware inspections (balanced): missing license => fine + rep-less penalty (money + temporary hit)
+        const inspections = [
+          { id:'general',    label:'General Contractor Audit' },
+          { id:'electrical', label:'Electrical Inspection' },
+          { id:'plumbing',   label:'Plumbing Inspection' },
+          { id:'hvac',       label:'HVAC Inspection' }
+        ];
+        const pick = inspections[Math.floor(Math.random()*inspections.length)];
+        name = pick.label + ' (inspection)';
+        const baseFine = 800 + state.level * 120;
+        const osha = hasLicense('osha') ? 0.35 : 0;
+        const safetyLvl = staffLevel('safety');
+        const safetyMit = clamp(0.0 + 0.08*safetyLvl, 0, 0.70);
+        const has = hasLicense(pick.id) || (pick.id==='general' && hasLicense('general'));
+        if (!has){
+          const fine = baseFine * (1 - osha) * (1 - safetyMit);
+          // pay fine
+          state.money = Math.max(0, state.money - fine);
+          // make the event feel impactful for a short time
+          mult = 0.75;
+          type = 'negative';
+        } else {
+          // compliant inspection reward
+          addXp(25 + state.level*2);
+          mult = 1.05;
+          type = 'positive';
+        }
       }
 
-      const mitigationLvl = state.upgrades['insAgent'] || 0;
-      if (mitigationLvl>0 && mult<1){
-        const u = upgradesDef.find(x=>x.id==='insAgent');
-        const factor = 1 - (u.value * mitigationLvl);
+      // mitigation
+      const mitigationLvl = state.upgrades['insurance'] || 0;
+      if (mitigationLvl>0 && mult<1) {
+        const factor = 1 - (upgradesDef.find(u=>u.id==='insurance').value * mitigationLvl);
         mult = 1 - (1-mult)*factor;
       }
 
@@ -1371,14 +1644,12 @@
       state.eventMultiplier=mult;
       state.eventTimer=40;
       state.eventType=type;
-
-      if (repDelta!==0) addRep(repDelta);
     }
 
-    // -------- TICK --------
+    // ---------- TICK ----------
     function tick(){
       const now=Date.now();
-      const dt = (now - state.lastUpdate)/1000;
+      const dt=(now - state.lastUpdate)/1000;
       state.lastUpdate=now;
       if (dt<=0 || dt>3600) return;
 
@@ -1392,17 +1663,8 @@
         if (state.currentContractTimeLeft<=0){
           const c=contractsDef.find(x=>x.id===state.currentContractId);
           if (c){
-            let contractMult=1;
-            staffDef.forEach(s=>{
-              const lvl=state.staff[s.id]||0;
-              if (!lvl) return;
-              if (s.type==='contractMult') contractMult*=(1+s.value*lvl);
-            });
-            const repBonus = 1 + (state.repScore-50)/200; // 25% bonus at 100 rep
-            const pay = c.rewardMoney * contractMult * repBonus;
-            addMoney(pay);
+            addMoney(c.rewardMoney);
             addXp(c.rewardXp);
-            addRep(c.repGain);
             state.contractsCompleted++;
           }
           state.currentContractId=null;
@@ -1422,7 +1684,7 @@
 
       // special buff
       if (state.specialCooldown>0){
-        state.specialCooldown = Math.max(0, state.specialCooldown-dt);
+        state.specialCooldown = Math.max(0, state.specialCooldown - dt);
       }
       if (state.specialActive){
         state.specialTimer -= dt;
@@ -1430,9 +1692,10 @@
           state.specialTimer=0;
           state.specialActive=false;
         }
+          state.specialMiniMult = 2;
       }
 
-      // events
+      // random events
       if (state.eventActive){
         state.eventTimer -= dt;
         if (state.eventTimer<=0){
@@ -1442,29 +1705,47 @@
           state.eventType=null;
         }
       } else {
-        if (Math.random()<dt*0.01){
+        // small chance every second
+        if (Math.random() < dt*0.01) {
           triggerRandomEvent();
         }
       }
-    }
+    
 
-    // -------- UI --------
-    function repStars(score){
-      const stars = Math.round(score/20); // 0-5
-      const filled = '★'.repeat(stars);
-      const empty = '☆'.repeat(5-stars);
-      return filled+empty;
-    }
+      // weather/materials drift (mild)
+      state.weatherTimer -= dt;
+      if (state.weatherTimer <= 0){
+        state.weatherId = pickWeather();
+        state.weatherTimer = 180 + Math.random()*120; // 3–5 minutes
+      }
+      // materials: gentle random walk around 1.0, clamped 0.90–1.10
+      // supplier stabilization: if a supplier is active, pull price back toward 1.00 and narrow the clamp.
+      if (!state.materials) state.materials = { lumber:1, concrete:1, steel:1, electrical:1 };
+      Object.keys(state.materials).forEach(k=>{
+        const step = (Math.random()-0.5) * 0.01; // ±0.5% per tick (small)
+        const hasSup = state.suppliers && state.suppliers[k];
+        const minC = hasSup ? 0.97 : 0.90;
+        const maxC = hasSup ? 1.03 : 1.10;
+        // pull toward baseline when supplier is signed
+        let v = state.materials[k] + step;
+        if (hasSup){
+          v = v + (1 - v) * 0.08; // 8% pull per tick
+        }
+        state.materials[k] = clamp(v, minC, maxC);
+      }); // supplier stabilization
+}
 
+    // ---------- UI ----------
     function updateUI(){
       elMoney.textContent = fmtMoney(state.money);
       elTotalMoney.textContent = fmtMoney(state.totalMoney);
-      elMoneyPerSec.textContent = fmt(buildingIncomePerSecond(),2);
       elLevel.textContent = state.level;
       elXpText.textContent = `${Math.floor(state.xp)} / ${state.xpToNext}`;
-      elXpBar.style.width = Math.min(100,(state.xp/state.xpToNext)*100)+'%';
+      elXpBar.style.width = Math.min(100, (state.xp/state.xpToNext)*100)+'%';
       const lvlBonus = Math.max(0,state.level-1)*1;
       elLevelBonusText.textContent = `+${lvlBonus.toFixed(0)}%`;
+      const incomePerSec = buildingIncomePerSecond();
+      elMoneyPerSec.textContent = fmt(incomePerSec,2);
       elPrestige.textContent = state.prestige;
       elPrestigeMult.textContent = 'x'+state.prestigeMult.toFixed(2);
       const pgain = prestigeGainForReset();
@@ -1472,10 +1753,10 @@
       prestigeButton.disabled = pgain<=0;
       elTotalClicks.textContent = state.totalClicks;
       elTotalUpgrades.textContent = state.totalUpgrades;
-      elContractsCompleted.textContent = state.contractsCompleted;
       elGameTime.textContent = formatTime(state.gameTimeSeconds);
       elSkillPoints.textContent = state.skillPoints;
       elSkillPointsHeader.textContent = state.skillPoints;
+      elContractsCompleted.textContent = state.contractsCompleted;
 
       elClickGainPreview.textContent = fmt(clickGain(),2);
       elClickXpPreview.textContent = fmt(xpGainPerClick(),1);
@@ -1483,9 +1764,6 @@
       elComboMult.textContent = comboMult.toFixed(2);
       const critChance = Math.min(0.4,0.1 + (state.level-1)*0.01);
       elCritChance.textContent = (critChance*100).toFixed(0)+'%';
-
-      elRepScore.textContent = state.repScore;
-      elRepStars.textContent = repStars(state.repScore);
 
       // buildings values
       buildingsDef.forEach(b=>{
@@ -1497,95 +1775,61 @@
         const cost = buildingNextCost(b) * getCostReductionMult();
         costSpan.textContent = fmtMoney(cost);
         ownSpan.textContent = data.count;
-        const perSec = data.count*b.baseIncome*getIncomeMult();
+        const perSec = data.count*b.baseIncome*getGlobalIncomeMult();
         incSpan.textContent = fmt(perSec,2);
       });
 
       // click upgrades
       clickUpgradesDef.forEach(cu=>{
-        const lvl=state.clickUpgrades[cu.id]||0;
+        const lvl = state.clickUpgrades[cu.id] || 0;
         const lvlSpan=document.querySelector(`span[data-culevel="${cu.id}"]`);
         const costSpan=document.querySelector(`span[data-cucost="${cu.id}"]`);
         if (!lvlSpan || !costSpan) return;
-        const cost=cu.baseCost*Math.pow(2,lvl);
+        const cost = cu.baseCost * Math.pow(2,lvl);
         lvlSpan.textContent = lvl;
         costSpan.textContent = fmtMoney(cost);
       });
 
       // upgrades
       upgradesDef.forEach(u=>{
-        const lvl=state.upgrades[u.id]||0;
-        const costSpan=document.querySelector(`span[data-up-cost="${u.id}"]`);
+        const lvl = state.upgrades[u.id] || 0;
+        const costSpan=document.querySelector(`span[data-upcost="${u.id}"]`);
         if (!costSpan) return;
         const cost=u.baseCost*Math.pow(1.8,lvl);
         costSpan.textContent = fmtMoney(cost);
       });
 
-      // tools / vehicles / staff labels
-      toolsDef.forEach(t=>{
-        const lvlSpan=document.querySelector(`span[data-tool-lvl="${t.id}"]`);
-        const costSpan=document.querySelector(`span[data-tool-cost="${t.id}"]`);
-        if (!lvlSpan || !costSpan) return;
-        const lvl=state.tools[t.id]||0;
-        const cost=t.baseCost*Math.pow(2,lvl);
-        lvlSpan.textContent = lvl;
-        costSpan.textContent = fmtMoney(cost);
-      });
-      vehiclesDef.forEach(v=>{
-        const lvlSpan=document.querySelector(`span[data-veh-lvl="${v.id}"]`);
-        const costSpan=document.querySelector(`span[data-veh-cost="${v.id}"]`);
-        if (!lvlSpan || !costSpan) return;
-        const lvl=state.vehicles[v.id]||0;
-        const cost=v.baseCost*Math.pow(2,lvl);
-        lvlSpan.textContent = lvl;
-        costSpan.textContent = fmtMoney(cost);
-      });
-      staffDef.forEach(s=>{
-        const lvlSpan=document.querySelector(`span[data-staff-lvl="${s.id}"]`);
-        const costSpan=document.querySelector(`span[data-staff-cost="${s.id}"]`);
-        if (!lvlSpan || !costSpan) return;
-        const lvl=state.staff[s.id]||0;
-        const cost=s.baseCost*Math.pow(2,lvl);
-        lvlSpan.textContent = lvl;
-        costSpan.textContent = fmtMoney(cost);
-      });
-
-      // event banner
+      // event/weather banner
+      const weather = getWeather();
+      const mats = materialsIndex();
       if (state.eventActive){
         elEventBanner.classList.remove('hidden');
         elEventBanner.textContent = state.eventName;
       } else {
-        elEventBanner.classList.add('hidden');
+        elEventBanner.classList.remove('hidden');
+        const pct = ((mats - 1) * 100);
+        const sign = pct >= 0 ? '+' : '';
+        elEventBanner.textContent = `Weather: ${weather.emoji} ${weather.name} • Materials: ${sign}${pct.toFixed(1)}%`;
       }
-
-      // special buff bar
+// special buff bar
       if (state.specialActive){
-        elSpecialStatus.textContent='Active';
-        const pct=(state.specialTimer/30)*100;
-        elSpecialBar.style.width=Math.max(0,Math.min(100,pct))+'%';
+        elSpecialStatus.textContent = 'Active';
+        const pct = (state.specialTimer/30)*100;
+        elSpecialBar.style.width = Math.max(0,Math.min(100,pct))+'%';
       } else if (state.specialCooldown>0){
-        elSpecialStatus.textContent='Cooldown';
+        elSpecialStatus.textContent = 'Cooldown';
         const pct = (1 - state.specialCooldown/60)*100;
-        elSpecialBar.style.width=Math.max(0,Math.min(100,pct))+'%';
+        elSpecialBar.style.width = Math.max(0,Math.min(100,pct))+'%';
       } else {
-        elSpecialStatus.textContent='Ready';
+        elSpecialStatus.textContent = 'Ready';
         elSpecialBar.style.width='0%';
       }
 
-      // contracts, skills, perks
+      // contracts panel
       renderContractPanel();
+      // skills/perks (cheap to re-render)
       renderSkillsPanel();
       renderPrestigePerks();
-    }
-
-    function renderAllStatic(){
-      renderBuildingsPanel();
-      renderGearPanel();
-      renderUpgradesPanel();
-      renderClickUpgrades();
-      renderSkillsPanel();
-      renderPrestigePerks();
-      renderContractPanel();
     }
 
     function gameLoop(){
@@ -1593,12 +1837,58 @@
       updateUI();
     }
 
-    // -------- INIT --------
+    function renderAllStatic(){
+      renderBuildingsPanel();
+      renderClickUpgrades();
+      renderUpgradesPanel();
+      renderLicensesPanel();
+      renderSkillsPanel();
+      renderPrestigePerks();
+      renderContractPanel();
+    }
+
+    // ---------- INIT ----------
     loadGame();
+    if (!state.lastUpdate) state.lastUpdate=Date.now();
     renderAllStatic();
     updateUI();
-    setInterval(gameLoop,200);
-    setInterval(saveGame,5000);
+    setInterval(gameLoop, 200);
+    setInterval(saveGame, 5000);
   </script>
+
+  <!-- ESTIMATOR MINI-GAME MODAL -->
+  <div id="miniModal" class="fixed inset-0 bg-black/60 hidden items-center justify-center z-30 p-4">
+    <div class="w-full max-w-md bg-slate-950 border border-slate-800 rounded-2xl p-4">
+      <div class="flex items-start justify-between gap-3 mb-2">
+        <div>
+          <h3 class="text-sm font-semibold flex items-center gap-2"><span>📋</span> Estimator Mini-Game</h3>
+          <p class="text-[11px] text-slate-400">Estimate the job cost. Closer = bigger temporary boost.</p>
+        </div>
+        <button id="miniClose" class="px-2 py-1 rounded-lg border border-slate-700 hover:bg-slate-800 text-[11px]">✕</button>
+      </div>
+
+      <div class="bg-slate-900 rounded-xl p-3 text-[11px] space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-slate-300">Job:</span>
+          <span id="miniJobName" class="font-semibold">—</span>
+        </div>
+        <div class="text-slate-400">
+          Range: <span id="miniRange">—</span>
+        </div>
+
+        <input id="miniGuess" type="range" min="0" max="100" value="50" class="w-full">
+        <div class="flex items-center justify-between text-slate-400">
+          <span>Your estimate:</span>
+          <span id="miniGuessValue">$0</span>
+        </div>
+
+        <button id="miniSubmit" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-950 border border-amber-500/80 text-amber-200 hover:bg-amber-500/10">
+          Submit Estimate
+        </button>
+        <div id="miniResult" class="text-[11px] text-slate-300 hidden"></div>
+      </div>
+    </div>
+  </div>
+
 </body>
 </html>
